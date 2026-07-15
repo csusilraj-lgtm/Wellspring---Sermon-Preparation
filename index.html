@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellspring — Verses & Voices for the Pulpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1F3B;
+    --ink-soft:#242A4C;
+    --ink-edge:#30375f;
+    --parchment:#F1E6CF;
+    --parchment-edge:#E2D2A8;
+    --text-ink:#2A2418;
+    --text-ink-soft:#5c5340;
+    --gold:#B08D2B;
+    --gold-bright:#D9B23C;
+    --shadow: 0 24px 60px -20px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, #2b3363 0%, var(--ink) 55%),
+      var(--ink);
+    color:var(--parchment);
+    font-family:'Inter', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 48px 20px 64px;
+  }
+
+  .wrap{ width:100%; max-width:720px; }
+
+  header{ text-align:center; margin-bottom:34px; }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(38px, 7vw, 54px);
+    margin:0 0 10px;
+    letter-spacing:0.01em;
+    color:#FBF4E2;
+  }
+
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:18px;
+    color:#C9C4E0;
+    margin:0;
+  }
+
+  .crumb{
+    text-align:center;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#8985ab;
+    margin: 26px 0 12px;
+    min-height:16px;
+  }
+  .crumb b{ color:var(--gold-bright); font-weight:600; }
+
+  .picker{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .picker.groups{ margin-bottom:6px; }
+  .picker.topics{
+    max-height:210px;
+    overflow-y:auto;
+    padding:6px 2px 10px;
+    border-top:1px dashed var(--ink-edge);
+    margin-top:14px;
+  }
+
+  .pill{
+    --c: var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 15px;
+    border-radius:999px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, var(--ink-soft)) 0%, var(--ink-soft) 85%);
+    border:1px solid var(--ink-edge);
+    color:#DCD9EE;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    white-space:nowrap;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+  }
+  .pill svg{ width:16px; height:16px; flex:none; }
+  .pill svg *{ stroke:#DCD9EE; transition: stroke .2s ease; }
+  .pill:hover{ transform: translateY(-2px); }
+  .pill:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:2px; }
+  .pill[aria-pressed="true"]{
+    border-color: var(--c);
+    box-shadow: 0 0 0 1px var(--c), 0 8px 20px -10px var(--c);
+    color:#fff;
+  }
+  .pill[aria-pressed="true"] svg *{ stroke: var(--c); }
+  .pill[hidden]{ display:none; }
+
+  .empty-hint{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:#8985ab;
+    font-size:15px;
+    padding: 30px 10px;
+  }
+
+  .card-stage{ perspective: 1400px; margin-top:22px; }
+
+  .card{
+    position:relative;
+    background:
+      linear-gradient(180deg, #F7EFDC, var(--parchment) 12%, var(--parchment) 100%);
+    border:1px solid var(--parchment-edge);
+    border-radius:6px;
+    box-shadow: var(--shadow);
+    padding: 46px 40px 34px;
+    color:var(--text-ink);
+    transform-origin: top center;
+    animation: settle .45s ease;
+  }
+
+  @keyframes settle{
+    from{ opacity:0; transform: translateY(10px) rotateX(6deg); }
+    to{ opacity:1; transform: translateY(0) rotateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ animation:none; }
+    .pill{ transition:none; }
+  }
+
+  .ribbon{
+    position:absolute;
+    top:-2px; left:28px;
+    background: var(--tag, var(--gold));
+    color:#fff;
+    font-family:'Inter', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:7px 16px 9px;
+    border-radius:0 0 4px 4px;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,0.5);
+  }
+
+  .verse-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(21px, 3.4vw, 26px);
+    line-height:1.5;
+    margin:22px 0 12px;
+  }
+
+  .verse-ref{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:26px 0;
+    color: var(--parchment-edge);
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity:0.6;
+  }
+  .divider span{ color:var(--gold); font-size:13px; }
+
+  .quote-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.55;
+    color:var(--text-ink-soft);
+    margin:0 0 8px;
+  }
+
+  .quote-author{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-ink);
+  }
+  .quote-author::before{ content:"— "; color:var(--gold); }
+
+  .no-quote{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:14px;
+    color:#a89c7e;
+  }
+
+  .actions{
+    display:flex;
+    gap:10px;
+    margin-top:32px;
+    flex-wrap:wrap;
+  }
+
+  button.btn{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    border-radius:5px;
+    padding:11px 18px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid transparent;
+    transition: transform .15s ease, background .2s ease;
+  }
+  button.btn:active{ transform: translateY(1px); }
+  button.btn svg{ width:15px; height:15px; }
+
+  .btn-primary{ background: var(--ink); color:#FBF4E2; }
+  .btn-primary:hover{ background:#141731; }
+
+  .btn-secondary{ background:transparent; border-color: var(--gold); color:#8a6d20; }
+  .btn-secondary:hover{ background: rgba(176,141,43,0.08); }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:36px;
+    transform: translateX(-50%) translateY(12px);
+    background:var(--ink);
+    color:#FBF4E2;
+    font-size:13px;
+    font-weight:500;
+    padding:10px 18px;
+    border-radius:6px;
+    border:1px solid var(--gold);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+  footer{
+    margin-top:42px;
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:14px;
+    color:#8985ab;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Sermon Preparation</div>
+    <h1>Wellspring</h1>
+    <p class="subtitle">Verses &amp; voices for the pulpit</p>
+  </header>
+
+  <nav class="picker groups" id="groupPicker" aria-label="Choose a category"></nav>
+  <div class="crumb" id="crumb"></div>
+  <nav class="picker topics" id="topicPicker" aria-label="Choose a topic"></nav>
+
+  <div id="emptyHint" class="empty-hint">Choose a category above to see its topics.</div>
+
+  <div class="card-stage" id="cardStage" style="display:none;">
+    <section class="card" id="card">
+      <span class="ribbon" id="ribbon">Topic</span>
+      <p class="verse-text" id="verseText"></p>
+      <p class="verse-ref" id="verseRef"></p>
+
+      <div class="divider"><span>&#10022;</span></div>
+
+      <div id="quoteBlock">
+        <p class="quote-text" id="quoteText"></p>
+        <p class="quote-author" id="quoteAuthor"></p>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btnNew">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M17 4v3.5h-3.5M7 20v-3.5h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Draw another
+        </button>
+        <button class="btn btn-secondary" id="btnCopy">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 16V4h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Copy for notes
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer>Built for quiet preparation before the pulpit.</footer>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+const ICONS = {
+  heart:   `<path d="M12 20s-7-4.4-9.3-8.8C1.3 8 3 5 6.2 5c2 0 3.4 1.1 4 2.5C10.8 6.1 12.2 5 14.2 5 17.4 5 19 8 21.3 11.2 19 15.6 12 20 12 20z" stroke-width="1.6" stroke-linejoin="round" fill="none"/>`,
+  hands:   `<path d="M7 20V11a2 2 0 0 1 4 0v3M11 20V8a2 2 0 0 1 4 0v6M15 20v-5a2 2 0 0 1 4 0v3.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+  cross:   `<path d="M12 3v18M6 8h12" stroke-width="1.8" stroke-linecap="round"/>`,
+  flame:   `<path d="M12 3c2 3-2 4-2 7a2 2 0 1 0 4 0c0-1-.5-1.7-1-2.3M8 21h8M12 13v8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+  book:    `<path d="M12 6c-1.5-1-4-1.5-6-1v13c2-.5 4.5 0 6 1 1.5-1 4-1.5 6-1V5c-2-.5-4.5 0-6 1z" stroke-width="1.5" stroke-linejoin="round" fill="none"/><path d="M12 6v13" stroke-width="1.3"/>`,
+  house:   `<path d="M4 12l8-7 8 7M6 10.5V20h12v-9.5" stroke-width="1.6" stroke-linejoin="round" fill="none"/>`,
+  chapel:  `<path d="M12 2l2.4 3.2h-4.8L12 2z" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M12 5.2v3.3M8.5 8.5h7V21h-7V8.5z" stroke-width="1.5" stroke-linejoin="round" fill="none"/><path d="M11 21v-4h2v4" stroke-width="1.3"/>`,
+  compass: `<circle cx="12" cy="12" r="8" stroke-width="1.6"/><path d="M12 7l2 5-2 5-2-5 2-5z" stroke-width="1.4" stroke-linejoin="round"/>`,
+  dove:    `<path d="M12 4c3 2 3 5 1 6.5 2.5.5 4 2.5 4 5A5.5 5.5 0 0 1 6 15.5c0-2.4 1.5-4.3 3.9-4.9C8.4 9 9 6 12 4z" stroke-width="1.6" stroke-linejoin="round" fill="none"/>`,
+  shield:  `<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke-width="1.6" stroke-linejoin="round" fill="none"/>`,
+  sunburst:`<circle cx="12" cy="12" r="4" stroke-width="1.6"/><path d="M12 3v2.5M12 18.5V21M21 12h-2.5M5.5 12H3M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8M18.4 18.4l-1.8-1.8M7.4 7.4L5.6 5.6" stroke-width="1.5" stroke-linecap="round"/>`,
+  crown:   `<path d="M4 17h16l-1-7-3 3-4-6-4 6-3-3-1 7z" stroke-width="1.5" stroke-linejoin="round" fill="none"/><path d="M5 20h14" stroke-width="1.4" stroke-linecap="round"/>`,
+  sheaf:   `<path d="M12 21V7M12 7c0-2-1.5-3.5-3-4M12 7c0-2 1.5-3.5 3-4M12 12c-1.7 0-3-1.3-3-3M12 12c1.7 0 3-1.3 3-3M12 16c-1.7 0-3-1.3-3-3M12 16c1.7 0 3-1.3 3-3" stroke-width="1.5" stroke-linecap="round" fill="none"/>`,
+  star:    `<path d="M12 3l1.8 5.6H19l-4.6 3.4 1.8 5.6L12 14.2 7.8 17.6l1.8-5.6L5 8.6h5.2L12 3z" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`
+};
+
+const GROUPS = [
+{ key:"christian-living", label:"Christian Living", color:"#D98F3C", icon:ICONS.heart, topics: [
+  { key:"faith", label:"Faith",
+    verses:[["Hebrews 11:1","Now faith is the substance of things hoped for, the evidence of things not seen."],
+      ["Romans 10:17","So then faith cometh by hearing, and hearing by the word of God."],
+      ["2 Corinthians 5:7","For we walk by faith, not by sight."],
+      ["Matthew 17:20","If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you."],
+      ["James 1:6","But let him ask in faith, nothing wavering. For he that wavereth is like a wave of the sea driven with the wind and tossed."],
+      ["Habakkuk 2:4","Behold, his soul which is lifted up is not upright in him: but the just shall live by his faith."],
+      ["Ephesians 2:8","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God."],
+      ["Mark 11:22","...Have faith in God."],
+      ["1 Peter 1:7","That the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ."],
+      ["Galatians 2:20","...the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me."],
+      ["Romans 1:17","...The just shall live by faith."],
+      ["Romans 5:1","Therefore being justified by faith, we have peace with God through our Lord Jesus Christ."],
+      ["Galatians 3:11","...The just shall live by faith."],
+      ["Ephesians 3:17","That Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love."],
+      ["Matthew 21:22","And all things, whatsoever ye shall ask in prayer, believing, ye shall receive."],
+      ["Luke 17:5","And the apostles said unto the Lord, Increase our faith."],
+      ["Romans 4:20-21","He staggered not at the promise of God through unbelief; but was strong in faith, giving glory to God."],
+      ["2 Timothy 4:7","I have fought a good fight, I have finished my course, I have kept the faith."],
+      ["Mark 5:34","...Daughter, thy faith hath made thee whole; go in peace."],
+      ["Matthew 8:10","...I have not found so great faith, no, not in Israel."],
+      ["Jude 1:3","...that ye should earnestly contend for the faith which was once delivered unto the saints."],
+      ["1 Corinthians 16:13","Watch ye, stand fast in the faith, quit you like men, be strong."],
+      ["Colossians 1:23","If ye continue in the faith grounded and settled, and be not moved away from the hope of the gospel."],
+      ["1 Timothy 6:12","Fight the good fight of faith, lay hold on eternal life, whereunto thou art also called."],
+      ["1 John 5:4","For whatsoever is born of God overcometh the world: and this is the victory that overcometh the world, even our faith."]],
+    quotes:[["Martin Luther","Faith is a living, daring confidence in God's grace."],
+      ["Augustine","Faith is to believe what you do not see; the reward of this faith is to see what you believe."],
+      ["George Müller","The beginning of anxiety is the end of faith, and the beginning of true faith is the end of anxiety."],
+      ["Blaise Pascal","The heart has its reasons which reason knows nothing of."]] },
+  { key:"hope", label:"Hope",
+    verses:[["Jeremiah 29:11","For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."],
+      ["Romans 15:13","Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."],
+      ["Lamentations 3:22-23","It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."],
+      ["Romans 8:24-25","For we are saved by hope: but hope that is seen is not hope. But if we hope for that we see not, then do we with patience wait for it."],
+      ["Hebrews 6:19","Which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil."],
+      ["Psalm 39:7","And now, Lord, what wait I for? my hope is in thee."],
+      ["Psalm 42:11","Why art thou cast down, O my soul?... hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God."],
+      ["Titus 1:2","In hope of eternal life, which God, that cannot lie, promised before the world began."],
+      ["1 Peter 1:3","...which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead."],
+      ["Romans 5:5","And hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us."],
+      ["Psalm 71:14","But I will hope continually, and will yet praise thee more and more."],
+      ["Psalm 130:5","I wait for the LORD, my soul doth wait, and in his word do I hope."],
+      ["Proverbs 23:18","For surely there is an end; and thine expectation shall not be cut off."],
+      ["Isaiah 40:31","But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles."],
+      ["Jeremiah 17:7","Blessed is the man that trusteth in the LORD, and whose hope the LORD is."],
+      ["Lamentations 3:24","The LORD is my portion, saith my soul; therefore will I hope in him."],
+      ["Romans 5:2-4","...we rejoice in hope of the glory of God."],
+      ["Colossians 1:5","For the hope which is laid up for you in heaven, whereof ye heard before in the word of the truth of the gospel."],
+      ["Colossians 1:27","...Christ in you, the hope of glory."],
+      ["1 Thessalonians 1:3","...patience of hope in our Lord Jesus Christ, in the sight of God and our Father."],
+      ["1 Thessalonians 4:13","...that ye sorrow not, even as others which have no hope."],
+      ["1 Timothy 1:1","...Jesus Christ, which is our hope."],
+      ["1 Peter 3:15","...be ready always to give an answer to every man that asketh you a reason of the hope that is in you."],
+      ["Psalm 33:18","Behold, the eye of the LORD is upon them that fear him, upon them that hope in his mercy."],
+      ["Proverbs 13:12","Hope deferred maketh the heart sick: but when the desire cometh, it is a tree of life."]],
+    quotes:[["Martin Luther","Everything that is done in the world is done by hope."],
+      ["Charles Spurgeon","By perseverance the snail reached the ark."],
+      ["Julian of Norwich","All shall be well, and all shall be well, and all manner of thing shall be well."],
+      ["Charles Spurgeon","Faith goes up the stairs that love has built and looks out of the windows which hope has opened."]] },
+  { key:"love", label:"Love",
+    verses:[["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+      ["1 Corinthians 13:4","Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up."],
+      ["1 John 4:19","We love him, because he first loved us."],
+      ["Romans 5:8","But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us."],
+      ["John 13:34","A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another."],
+      ["1 John 4:8","He that loveth not knoweth not God; for God is love."],
+      ["1 Corinthians 13:13","And now abideth faith, hope, charity, these three; but the greatest of these is charity."],
+      ["Romans 8:38-39","...nor death, nor life... shall be able to separate us from the love of God, which is in Christ Jesus our Lord."],
+      ["John 15:13","Greater love hath no man than this, that a man lay down his life for his friends."],
+      ["1 Peter 4:8","And above all things have fervent charity among yourselves: for charity shall cover the multitude of sins."],
+      ["Deuteronomy 6:5","And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might."],
+      ["Leviticus 19:18","...thou shalt love thy neighbour as thyself: I am the LORD."],
+      ["Song of Solomon 8:7","Many waters cannot quench love, neither can the floods drown it."],
+      ["John 14:15","If ye love me, keep my commandments."],
+      ["John 14:21","He that hath my commandments, and keepeth them, he it is that loveth me."],
+      ["John 15:9","As the Father hath loved me, so have I loved you: continue ye in my love."],
+      ["John 15:12","This is my commandment, That ye love one another, as I have loved you."],
+      ["Romans 12:9","Let love be without dissimulation. Abhor that which is evil; cleave to that which is good."],
+      ["Romans 13:10","Love worketh no ill to his neighbour: therefore love is the fulfilling of the law."],
+      ["1 Corinthians 16:14","Let all your things be done with charity."],
+      ["Galatians 5:6","...faith which worketh by love."],
+      ["Ephesians 3:17-19","...rooted and grounded in love... to know the love of Christ, which passeth knowledge."],
+      ["1 Peter 1:22","...see that ye love one another with a pure heart fervently."],
+      ["1 John 3:16","Hereby perceive we the love of God, because he laid down his life for us."],
+      ["1 John 4:7","Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God."]],
+    quotes:[["John Wesley","Do all the good you can, by all the means you can, in all the ways you can, at all the times you can, to all the people you can, as long as ever you can."],
+      ["Dwight L. Moody","Faith makes all things possible; love makes all things easy."],
+      ["Thérèse of Lisieux","Love is repaid by love alone."],
+      ["Augustine","In things that we love, there is no labor; and if there is labor, the labor itself is loved."]] },
+  { key:"grace", label:"Grace",
+    verses:[["Ephesians 2:8-9","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast."],
+      ["2 Corinthians 12:9","My grace is sufficient for thee: for my strength is made perfect in weakness."],
+      ["Titus 2:11","For the grace of God that bringeth salvation hath appeared to all men."],
+      ["Romans 5:20","...where sin abounded, grace did much more abound."],
+      ["John 1:16","And of his fulness have all we received, and grace for grace."],
+      ["Hebrews 4:16","Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need."],
+      ["Romans 3:24","Being justified freely by his grace through the redemption that is in Christ Jesus."],
+      ["2 Timothy 2:1","Thou therefore, my son, be strong in the grace that is in Christ Jesus."],
+      ["Romans 6:14","For sin shall not have dominion over you: for ye are not under the law, but under grace."],
+      ["1 Peter 5:10","But the God of all grace, who hath called us unto his eternal glory by Christ Jesus, after that ye have suffered a while, make you perfect."],
+      ["Acts 15:11","But we believe that through the grace of the Lord Jesus Christ we shall be saved, even as they."],
+      ["Acts 20:24","...the gospel of the grace of God."],
+      ["Romans 6:1-2","...Shall we continue in sin, that grace may abound? God forbid."],
+      ["Romans 11:6","And if by grace, then is it no more of works: otherwise grace is no more grace."],
+      ["1 Corinthians 15:10","But by the grace of God I am what I am: and his grace which was bestowed upon me was not in vain."],
+      ["2 Corinthians 8:9","...though he was rich, yet for your sakes he became poor, that ye through his poverty might be rich."],
+      ["2 Corinthians 9:8","And God is able to make all grace abound toward you."],
+      ["Ephesians 1:7","In whom we have redemption through his blood, the forgiveness of sins, according to the riches of his grace."],
+      ["Ephesians 2:7","That in the ages to come he might shew the exceeding riches of his grace in his kindness toward us through Christ Jesus."],
+      ["Philippians 4:23","The grace of our Lord Jesus Christ be with you all. Amen."],
+      ["Colossians 4:6","Let your speech be alway with grace, seasoned with salt."],
+      ["2 Timothy 1:9","...according to his own purpose and grace, which was given us in Christ Jesus before the world began."],
+      ["Titus 2:12","Teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world."],
+      ["Hebrews 12:15","Looking diligently lest any man fail of the grace of God."],
+      ["1 Peter 5:5","...be clothed with humility: for God resisteth the proud, and giveth grace to the humble."]],
+    quotes:[["Martin Luther","Faith is a living, daring confidence in God's grace."],
+      ["John Newton","I am not what I ought to be, but I am not what I once was, and by the grace of God I am what I am."]] },
+  { key:"mercy", label:"Mercy",
+    verses:[["Lamentations 3:22-23","It is of the LORD's mercies that we are not consumed... They are new every morning: great is thy faithfulness."],
+      ["Psalm 103:8","The LORD is merciful and gracious, slow to anger, and plenteous in mercy."],
+      ["Micah 6:8","...what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+      ["Titus 3:5","Not by works of righteousness which we have done, but according to his mercy he saved us."],
+      ["Matthew 5:7","Blessed are the merciful: for they shall obtain mercy."],
+      ["Ephesians 2:4-5","But God, who is rich in mercy, for his great love wherewith he loved us... hath quickened us together with Christ."],
+      ["Psalm 136:1","O give thanks unto the LORD; for he is good: for his mercy endureth for ever."],
+      ["Hebrews 4:16","Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need."],
+      ["Luke 6:36","Be ye therefore merciful, as your Father also is merciful."],
+      ["Psalm 86:5","For thou, Lord, art good, and ready to forgive; and plenteous in mercy unto all them that call upon thee."],
+      ["Exodus 34:6","...The LORD, The LORD God, merciful and gracious, longsuffering, and abundant in goodness and truth."],
+      ["Numbers 14:18","The LORD is longsuffering, and of great mercy, forgiving iniquity and transgression."],
+      ["Psalm 25:6","Remember, O LORD, thy tender mercies and thy lovingkindnesses; for they have been ever of old."],
+      ["Psalm 51:1","Have mercy upon me, O God, according to thy lovingkindness: according unto the multitude of thy tender mercies blot out my transgressions."],
+      ["Psalm 100:5","For the LORD is good; his mercy is everlasting; and his truth endureth to all generations."],
+      ["Psalm 145:9","The LORD is good to all: and his tender mercies are over all his works."],
+      ["Nehemiah 9:17","...a God ready to pardon, gracious and merciful, slow to anger, and of great kindness."],
+      ["Hosea 6:6","For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings."],
+      ["Matthew 9:13","...I will have mercy, and not sacrifice: for I am not come to call the righteous, but sinners to repentance."],
+      ["Luke 1:50","And his mercy is on them that fear him from generation to generation."],
+      ["Luke 18:13","...God be merciful to me a sinner."],
+      ["Romans 9:15-16","...I will have mercy on whom I will have mercy... So then it is not of him that willeth... but of God that sheweth mercy."],
+      ["James 2:13","...mercy rejoiceth against judgment."],
+      ["James 5:11","...the Lord is very pitiful, and of tender mercy."],
+      ["Jude 1:22","And of some have compassion, making a difference."]],
+    quotes:[["Charles Spurgeon","You cannot sin so much as God can forgive."]] },
+  { key:"forgiveness", label:"Forgiveness",
+    verses:[["Matthew 6:14-15","For if ye forgive men their trespasses, your heavenly Father will also forgive you: But if ye forgive not men their trespasses, neither will your Father forgive your trespasses."],
+      ["Ephesians 4:32","And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."],
+      ["Colossians 3:13","Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye."],
+      ["1 John 1:9","If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."],
+      ["Psalm 103:12","As far as the east is from the west, so far hath he removed our transgressions from us."],
+      ["Luke 6:37","Judge not, and ye shall not be judged: condemn not, and ye shall not be condemned: forgive, and ye shall be forgiven."],
+      ["Mark 11:25","And when ye stand praying, forgive, if ye have ought against any: that your Father also which is in heaven may forgive you your trespasses."],
+      ["Isaiah 43:25","I, even I, am he that blotteth out thy transgressions for mine own sake, and will not remember thy sins."],
+      ["Micah 7:18-19","Who is a God like unto thee, that pardoneth iniquity... he will subdue our iniquities; and thou wilt cast all their sins into the depths of the sea."],
+      ["Acts 3:19","Repent ye therefore, and be converted, that your sins may be blotted out, when the times of refreshing shall come from the presence of the Lord."],
+      ["Psalm 32:1","Blessed is he whose transgression is forgiven, whose sin is covered."],
+      ["Isaiah 1:18","...though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool."],
+      ["Jeremiah 31:34","...I will forgive their iniquity, and I will remember their sin no more."],
+      ["Matthew 18:21-22","...Lord, how oft shall my brother sin against me, and I forgive him?... Until seventy times seven."],
+      ["Matthew 18:35","So likewise shall my heavenly Father do also unto you, if ye from your hearts forgive not every one his brother their trespasses."],
+      ["Luke 7:47","...her sins, which are many, are forgiven; for she loved much."],
+      ["Luke 17:3-4","...If thy brother trespass against thee, rebuke him; and if he repent, forgive him."],
+      ["Acts 10:43","...whosoever believeth in him shall receive remission of sins."],
+      ["Romans 4:7","Blessed are they whose iniquities are forgiven, and whose sins are covered."],
+      ["2 Corinthians 2:7","...ye ought rather to forgive him, and comfort him."],
+      ["Colossians 2:13","...having forgiven you all trespasses."],
+      ["1 John 2:12","...your sins are forgiven you for his name's sake."],
+      ["Psalm 86:5","For thou, Lord, art good, and ready to forgive; and plenteous in mercy unto all them that call upon thee."],
+      ["Isaiah 55:7","Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the LORD, and he will have mercy upon him."],
+      ["Luke 23:34","...Then said Jesus, Father, forgive them; for they know not what they do."]],
+    quotes:[["Charles Spurgeon","Forgive, as you hope to be forgiven."],
+      ["Thomas à Kempis","Bear patiently with the defects and infirmities of others, of what sort soever, because you also have many things which must be borne with by others."]] },
+  { key:"humility", label:"Humility",
+    verses:[["James 4:6","...God resisteth the proud, but giveth grace unto the humble."],
+      ["Micah 6:8","...what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+      ["Philippians 2:3","Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves."],
+      ["Proverbs 22:4","By humility and the fear of the LORD are riches, and honour, and life."],
+      ["1 Peter 5:6","Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time."],
+      ["Matthew 23:12","And whosoever shall exalt himself shall be abased; and he that shall humble himself shall be exalted."],
+      ["Proverbs 15:33","...before honour is humility."],
+      ["James 4:10","Humble yourselves in the sight of the Lord, and he shall lift you up."],
+      ["Colossians 3:12","Put on therefore, as the elect of God... humbleness of mind, meekness, longsuffering."],
+      ["Luke 14:11","For whosoever exalteth himself shall be abased; and he that humbleth himself shall be exalted."],
+      ["Proverbs 11:2","When pride cometh, then cometh shame: but with the lowly is wisdom."],
+      ["Proverbs 16:19","Better it is to be of an humble spirit with the lowly, than to divide the spoil with the proud."],
+      ["Proverbs 18:12","Before destruction the heart of man is haughty, and before honour is humility."],
+      ["Proverbs 29:23","A man's pride shall bring him low: but honour shall uphold the humble in spirit."],
+      ["Isaiah 57:15","...I dwell in the high and holy place, with him also that is of a contrite and humble spirit."],
+      ["Isaiah 66:2","...to this man will I look, even to him that is poor and of a contrite spirit, and trembleth at my word."],
+      ["Zephaniah 2:3","Seek ye the LORD, all ye meek of the earth... seek righteousness, seek meekness."],
+      ["Matthew 5:3","Blessed are the poor in spirit: for theirs is the kingdom of heaven."],
+      ["Matthew 5:5","Blessed are the meek: for they shall inherit the earth."],
+      ["Matthew 18:4","Whosoever therefore shall humble himself as this little child, the same is greatest in the kingdom of heaven."],
+      ["Mark 9:35","...If any man desire to be first, the same shall be last of all, and servant of all."],
+      ["Romans 12:3","...not to think of himself more highly than he ought to think; but to think soberly."],
+      ["Romans 12:16","...Mind not high things, but condescend to men of low estate. Be not wise in your own conceits."],
+      ["Philippians 2:5-8","Let this mind be in you, which was also in Christ Jesus... he humbled himself."],
+      ["1 Peter 5:5","...be clothed with humility: for God resisteth the proud, and giveth grace to the humble."]],
+    quotes:[["Augustine","It was pride that changed angels into devils; it is humility that makes men as angels."],
+      ["Andrew Murray","Humility is perfect quietness of heart."]] },
+  { key:"patience", label:"Patience",
+    verses:[["James 1:3-4","Knowing this, that the trying of your faith worketh patience. But let patience have her perfect work..."],
+      ["Romans 12:12","Rejoicing in hope; patient in tribulation; continuing instant in prayer."],
+      ["Galatians 6:9","And let us not be weary in well doing: for in due season we shall reap, if we faint not."],
+      ["Psalm 37:7","Rest in the LORD, and wait patiently for him..."],
+      ["Ecclesiastes 7:8","...the patient in spirit is better than the proud in spirit."],
+      ["Hebrews 10:36","For ye have need of patience, that, after ye have done the will of God, ye might receive the promise."],
+      ["2 Peter 3:9","The Lord is not slack concerning his promise, as some men count slackness; but is longsuffering to us-ward, not willing that any should perish."],
+      ["Colossians 1:11","Strengthened with all might, according to his glorious power, unto all patience and longsuffering with joyfulness."],
+      ["Proverbs 14:29","He that is slow to wrath is of great understanding: but he that is hasty of spirit exalteth folly."],
+      ["Romans 5:3-4","...tribulation worketh patience; And patience, experience; and experience, hope."],
+      ["Psalm 27:14","Wait on the LORD: be of good courage, and he shall strengthen thine heart."],
+      ["Psalm 40:1","I waited patiently for the LORD; and he inclined unto me, and heard my cry."],
+      ["Proverbs 15:18","A wrathful man stirreth up strife: but he that is slow to anger appeaseth strife."],
+      ["Proverbs 16:32","He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city."],
+      ["Proverbs 25:15","By long forbearing is a prince persuaded, and a soft tongue breaketh the bone."],
+      ["Ecclesiastes 3:1","To every thing there is a season, and a time to every purpose under the heaven."],
+      ["Lamentations 3:25-26","The LORD is good unto them that wait for him... It is good that a man should both hope and quietly wait for the salvation of the LORD."],
+      ["Luke 8:15","...having heard the word, keep it, and bring forth fruit with patience."],
+      ["Luke 21:19","In your patience possess ye your souls."],
+      ["Romans 15:4-5","...that we through patience and comfort of the scriptures might have hope."],
+      ["2 Thessalonians 1:4","...your patience and faith in all your persecutions and tribulations that ye endure."],
+      ["Hebrews 6:15","And so, after he had patiently endured, he obtained the promise."],
+      ["Hebrews 12:1","...let us run with patience the race that is set before us."],
+      ["James 5:7-8","Be patient therefore, brethren, unto the coming of the Lord... Be ye also patient; stablish your hearts."],
+      ["James 5:10-11","...the prophets... for an example of suffering affliction, and of patience."]],
+    quotes:[["Augustine","Patience is the companion of wisdom."],
+      ["Charles Spurgeon","By perseverance the snail reached the ark."]] }
+]},
+{ key:"prayer-worship", label:"Prayer & Worship", color:"#8B6BAE", icon:ICONS.hands, topics: [
+  { key:"prayer", label:"Prayer",
+    verses:[["Philippians 4:6","Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."],
+      ["Matthew 6:6","But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret..."],
+      ["1 Thessalonians 5:17","Pray without ceasing."],
+      ["James 5:16","...The effectual fervent prayer of a righteous man availeth much."],
+      ["Matthew 7:7","Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you."],
+      ["Mark 11:24","Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them."],
+      ["Luke 18:1","...men ought always to pray, and not to faint."],
+      ["Psalm 145:18","The LORD is nigh unto all them that call upon him, to all that call upon him in truth."],
+      ["John 15:7","If ye abide in me, and my words abide in you, ye shall ask what ye will, and it shall be done unto you."],
+      ["1 John 5:14","And this is the confidence that we have in him, that, if we ask any thing according to his will, he heareth us."],
+      ["Genesis 32:26","...I will not let thee go, except thou bless me."],
+      ["1 Chronicles 16:11","Seek the LORD and his strength, seek his face continually."],
+      ["Psalm 5:3","My voice shalt thou hear in the morning, O LORD; in the morning will I direct my prayer unto thee, and will look up."],
+      ["Psalm 55:17","Evening, and morning, and at noon, will I pray, and cry aloud: and he shall hear my voice."],
+      ["Psalm 61:1","Hear my cry, O God; attend unto my prayer."],
+      ["Psalm 66:18","If I regard iniquity in my heart, the Lord will not hear me."],
+      ["Psalm 91:15","He shall call upon me, and I will answer him."],
+      ["Isaiah 65:24","And it shall come to pass, that before they call, I will answer; and while they are yet speaking, I will hear."],
+      ["Jeremiah 29:12","Then shall ye call upon me, and ye shall go and pray unto me, and I will hearken unto you."],
+      ["Jeremiah 33:3","Call unto me, and I will answer thee, and shew thee great and mighty things."],
+      ["Matthew 6:9-13","After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name."],
+      ["Matthew 18:19-20","...if two of you shall agree on earth as touching any thing that they shall ask, it shall be done for them."],
+      ["Mark 1:35","...rising up a great while before day, he went out, and departed into a solitary place, and there prayed."],
+      ["Luke 11:9","...Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you."],
+      ["Luke 22:44","...being in an agony he prayed more earnestly."]],
+    quotes:[["Martin Luther","I have so much to do today that I shall spend the first three hours in prayer."],
+      ["Charles Spurgeon","Prayer is the slender nerve that moves the muscle of omnipotence."]] },
+  { key:"worship", label:"Worship",
+    verses:[["John 4:24","God is a Spirit: and they that worship him must worship him in spirit and in truth."],
+      ["Psalm 95:6","O come, let us worship and bow down: let us kneel before the LORD our maker."],
+      ["Psalm 29:2","Give unto the LORD the glory due unto his name; worship the LORD in the beauty of holiness."],
+      ["Psalm 150:6","Let every thing that hath breath praise the LORD. Praise ye the LORD."],
+      ["Romans 12:1","...present your bodies a living sacrifice, holy, acceptable unto God, which is your reasonable service."],
+      ["Revelation 4:11","Thou art worthy, O Lord, to receive glory and honour and power: for thou hast created all things..."],
+      ["Psalm 96:9","O worship the LORD in the beauty of holiness: fear before him, all the earth."],
+      ["Hebrews 12:28","...let us have grace, whereby we may serve God acceptably with reverence and godly fear."],
+      ["1 Chronicles 16:29","Give unto the LORD the glory due unto his name... worship the LORD in the beauty of holiness."],
+      ["Psalm 34:3","O magnify the LORD with me, and let us exalt his name together."],
+      ["Exodus 20:3-5","Thou shalt have no other gods before me... Thou shalt not bow down thyself to them, nor serve them."],
+      ["Deuteronomy 6:13","Thou shalt fear the LORD thy God, and serve him."],
+      ["1 Chronicles 16:25","For great is the LORD, and greatly to be praised: he also is to be feared above all gods."],
+      ["Psalm 22:27","All the ends of the world shall remember and turn unto the LORD: and all the kindreds of the nations shall worship before thee."],
+      ["Psalm 66:4","All the earth shall worship thee, and shall sing unto thee; they shall sing to thy name."],
+      ["Psalm 86:9","All nations whom thou hast made shall come and worship before thee, O Lord; and shall glorify thy name."],
+      ["Psalm 95:1-2","O come, let us sing unto the LORD: let us make a joyful noise to the rock of our salvation."],
+      ["Psalm 100:2","Serve the LORD with gladness: come before his presence with singing."],
+      ["Isaiah 6:3","...Holy, holy, holy, is the LORD of hosts: the whole earth is full of his glory."],
+      ["Matthew 4:10","...Thou shalt worship the Lord thy God, and him only shalt thou serve."],
+      ["John 4:23","But the hour cometh, and now is, when the true worshippers shall worship the Father in spirit and in truth."],
+      ["Acts 17:25","Neither is worshipped with men's hands, as though he needed any thing."],
+      ["Philippians 3:3","For we are the circumcision, which worship God in the spirit, and rejoice in Christ Jesus, and have no confidence in the flesh."],
+      ["Revelation 5:12","...Worthy is the Lamb that was slain to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing."],
+      ["Revelation 19:10","...worship God: for the testimony of Jesus is the spirit of prophecy."]],
+    quotes:[["Augustine","Our heart is restless until it rests in you."]] },
+  { key:"thanksgiving-discipline", label:"Thanksgiving",
+    verses:[["1 Thessalonians 5:18","In every thing give thanks: for this is the will of God in Christ Jesus concerning you."],
+      ["Psalm 100:4","Enter into his gates with thanksgiving, and into his courts with praise..."],
+      ["Psalm 107:1","O give thanks unto the LORD, for he is good: for his mercy endureth for ever."],
+      ["Colossians 3:15","And let the peace of God rule in your hearts... and be ye thankful."],
+      ["Psalm 118:24","This is the day which the LORD hath made; we will rejoice and be glad in it."],
+      ["2 Corinthians 9:15","Thanks be unto God for his unspeakable gift."],
+      ["Psalm 92:1","It is a good thing to give thanks unto the LORD, and to sing praises unto thy name, O most High."],
+      ["Psalm 105:1","O give thanks unto the LORD; call upon his name: make known his deeds among the people."],
+      ["Ephesians 5:20","Giving thanks always for all things unto God and the Father in the name of our Lord Jesus Christ."],
+      ["2 Corinthians 4:15","...that the abundant grace might through the thanksgiving of many redound to the glory of God."],
+      ["1 Chronicles 16:34","O give thanks unto the LORD; for he is good; for his mercy endureth for ever."],
+      ["Psalm 7:17","I will praise the LORD according to his righteousness: and will sing praise to the name of the LORD most high."],
+      ["Psalm 9:1","I will praise thee, O LORD, with my whole heart; I will shew forth all thy marvellous works."],
+      ["Psalm 30:12","...I will give thanks unto thee for ever."],
+      ["Psalm 50:14","Offer unto God thanksgiving; and pay thy vows unto the most High."],
+      ["Psalm 69:30","I will praise the name of God with a song, and will magnify him with thanksgiving."],
+      ["Psalm 95:2","Let us come before his presence with thanksgiving, and make a joyful noise unto him with psalms."],
+      ["Psalm 106:1","...O give thanks unto the LORD; for he is good: for his mercy endureth for ever."],
+      ["Psalm 116:17","I will offer to thee the sacrifice of thanksgiving, and will call upon the name of the LORD."],
+      ["Isaiah 12:4","...Praise the LORD, call upon his name, declare his doings among the people, make mention that his name is exalted."],
+      ["Daniel 6:10","...he kneeled upon his knees three times a day, and prayed, and gave thanks before his God."],
+      ["Luke 17:15-16","And one of them, when he saw that he was healed, turned back, and with a loud voice glorified God... and gave him thanks."],
+      ["Romans 1:21","...they glorified him not as God, neither were thankful."],
+      ["Philippians 1:3","I thank my God upon every remembrance of you."],
+      ["Hebrews 13:15","...let us offer the sacrifice of praise to God continually, that is, the fruit of our lips giving thanks to his name."]],
+    quotes:[["George Herbert","Thou hast given so much to me; give one thing more, a grateful heart."]] },
+  { key:"intercession", label:"Intercession",
+    verses:[["1 Timothy 2:1","I exhort therefore, that, first of all, supplications, prayers, intercessions, and giving of thanks, be made for all men."],
+      ["James 5:16","...The effectual fervent prayer of a righteous man availeth much."],
+      ["Romans 8:26","...the Spirit itself maketh intercession for us with groanings which cannot be uttered."],
+      ["Ezekiel 22:30","And I sought for a man among them, that should make up the hedge, and stand in the gap before me for the land, that I should not destroy it: but I found none."],
+      ["Hebrews 7:25","Wherefore he is able also to save them to the uttermost that come unto God by him, seeing he ever liveth to make intercession for them."],
+      ["1 Samuel 12:23","Moreover as for me, God forbid that I should sin against the LORD in ceasing to pray for you."],
+      ["Colossians 4:2","Continue in prayer, and watch in the same with thanksgiving."],
+      ["Job 42:10","And the LORD turned the captivity of Job, when he prayed for his friends..."],
+      ["Genesis 18:23-24","And Abraham drew near, and said, Wilt thou also destroy the righteous with the wicked?"],
+      ["Exodus 32:11","And Moses besought the LORD his God, and said, LORD, why doth thy wrath wax hot against thy people..."],
+      ["Genesis 20:17","So Abraham prayed unto God: and God healed Abimelech."],
+      ["Job 1:5","...and offered burnt offerings according to the number of them all: for Job said, It may be that my sons have sinned."],
+      ["1 Samuel 7:5","...Gather all Israel to Mizpeh, and I will pray for you unto the LORD."],
+      ["2 Chronicles 7:14","If my people, which are called by my name, shall humble themselves, and pray... then will I hear from heaven."],
+      ["Psalm 122:6","Pray for the peace of Jerusalem: they shall prosper that love thee."],
+      ["Isaiah 53:12","...he bare the sin of many, and made intercession for the transgressors."],
+      ["Jeremiah 29:7","...pray unto the LORD for it: for in the peace thereof shall ye have peace."],
+      ["Luke 22:32","But I have prayed for thee, that thy faith fail not."],
+      ["Acts 12:5","...prayer was made without ceasing of the church unto God for him."],
+      ["Romans 15:30","...that ye strive together with me in your prayers to God for me."],
+      ["2 Corinthians 1:11","Ye also helping together by prayer for us."],
+      ["Ephesians 6:19-20","And for me, that utterance may be given unto me, that I may open my mouth boldly, to make known the mystery of the gospel."],
+      ["Philippians 1:19","For I know that this shall turn to my salvation through your prayer."],
+      ["Colossians 1:9","...we do not cease to pray for you, and to desire that ye might be filled with the knowledge of his will."],
+      ["1 Timothy 2:2","For kings, and for all that are in authority; that we may lead a quiet and peaceable life in all godliness and honesty."]],
+    quotes:[["E.M. Bounds","The men who have done the most for God in this world have been early on their knees."],
+      ["Martin Luther","I have so much to do today that I shall spend the first three hours in prayer."]] }
+]},
+{ key:"salvation-gospel", label:"Salvation & Gospel", color:"#A83A3A", icon:ICONS.cross, topics: [
+  { key:"salvation", label:"Salvation",
+    verses:[["Ephesians 2:8-9","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast."],
+      ["Romans 10:9","That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved."],
+      ["Acts 4:12","Neither is there salvation in any other: for there is none other name under heaven given among men, whereby we must be saved."],
+      ["Titus 3:5","Not by works of righteousness which we have done, but according to his mercy he saved us."],
+      ["Romans 6:23","For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord."],
+      ["John 14:6","I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
+      ["Isaiah 45:22","Look unto me, and be ye saved, all the ends of the earth: for I am God, and there is none else."],
+      ["Romans 1:16","For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth."],
+      ["2 Corinthians 5:17","Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."],
+      ["1 Peter 1:9","Receiving the end of your faith, even the salvation of your souls."],
+      ["Isaiah 45:22","Look unto me, and be ye saved, all the ends of the earth: for I am God, and there is none else."],
+      ["Romans 1:16","For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth."],
+      ["2 Corinthians 5:17","Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."],
+      ["1 Peter 1:9","Receiving the end of your faith, even the salvation of your souls."],
+      ["Isaiah 53:6","All we like sheep have gone astray; we have turned every one to his own way; and the LORD hath laid on him the iniquity of us all."],
+      ["Joel 2:32","And it shall come to pass, that whosoever shall call on the name of the LORD shall be delivered."],
+      ["Luke 19:9-10","...This day is salvation come to this house... For the Son of man is come to seek and to save that which was lost."],
+      ["John 1:12","But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name."],
+      ["Acts 16:31","...Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house."],
+      ["Romans 5:9","...being now justified by his blood, we shall be saved from wrath through him."],
+      ["Romans 10:13","For whosoever shall call upon the name of the Lord shall be saved."],
+      ["Ephesians 1:13","...ye were sealed with that holy Spirit of promise."],
+      ["Philippians 2:12","...work out your own salvation with fear and trembling."],
+      ["2 Timothy 1:9","Who hath saved us, and called us with an holy calling, not according to our works, but according to his own purpose and grace."],
+      ["1 John 5:13","These things have I written unto you that believe on the name of the Son of God; that ye may know that ye have eternal life."]],
+    quotes:[["John Newton","I am not what I ought to be, but I am not what I once was, and by the grace of God I am what I am."],
+      ["John Newton","My memory is nearly gone, but I remember two things: that I am a great sinner, and that Christ is a great Saviour."],
+      ["Charles Spurgeon","I looked to Jesus, and the dove of peace flew into my heart."],
+      ["Charles Wesley","Amazing love! How can it be, that Thou, my God, shouldst die for me?"]] },
+  { key:"repentance", label:"Repentance",
+    verses:[["Acts 3:19","Repent ye therefore, and be converted, that your sins may be blotted out, when the times of refreshing shall come from the presence of the Lord."],
+      ["2 Chronicles 7:14","If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin..."],
+      ["Luke 15:7","...joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons..."],
+      ["Psalm 51:17","The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise."],
+      ["2 Corinthians 7:10","For godly sorrow worketh repentance to salvation not to be repented of..."],
+      ["Acts 2:38","Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins..."],
+      ["Ezekiel 18:30","...Repent, and turn yourselves from all your transgressions; so iniquity shall not be your ruin."],
+      ["Joel 2:13","And rend your heart, and not your garments, and turn unto the LORD your God: for he is gracious and merciful..."],
+      ["Isaiah 55:7","Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the LORD, and he will have mercy upon him."],
+      ["Matthew 4:17","...Repent: for the kingdom of heaven is at hand."],
+      ["Ezekiel 18:30","...Repent, and turn yourselves from all your transgressions; so iniquity shall not be your ruin."],
+      ["Joel 2:13","And rend your heart, and not your garments, and turn unto the LORD your God: for he is gracious and merciful."],
+      ["Matthew 4:17","...Repent: for the kingdom of heaven is at hand."],
+      ["Matthew 3:8","Bring forth therefore fruits meet for repentance."],
+      ["Mark 1:15","...Repent ye, and believe the gospel."],
+      ["Luke 5:32","I came not to call the righteous, but sinners to repentance."],
+      ["Luke 13:3","...except ye repent, ye shall all likewise perish."],
+      ["Luke 15:18-19","I will arise and go to my father, and will say unto him, Father, I have sinned against heaven, and before thee."],
+      ["Luke 19:8","...if I have taken any thing from any man by false accusation, I restore him fourfold."],
+      ["Acts 3:19","Repent ye therefore, and be converted, that your sins may be blotted out."],
+      ["Acts 17:30","...God... now commandeth all men every where to repent."],
+      ["Acts 26:20","...they should repent and turn to God, and do works meet for repentance."],
+      ["Romans 2:4","...the goodness of God leadeth thee to repentance."],
+      ["2 Corinthians 7:9-10","...ye sorrowed to repentance... godly sorrow worketh repentance to salvation not to be repented of."],
+      ["Revelation 3:19","As many as I love, I rebuke and chasten: be zealous therefore, and repent."]],
+    quotes:[["John Owen","Be killing sin, or it will be killing you."]] },
+  { key:"the-cross", label:"The Cross",
+    verses:[["1 Corinthians 1:18","For the preaching of the cross is to them that perish foolishness; but unto us which are saved it is the power of God."],
+      ["Galatians 6:14","But God forbid that I should glory, save in the cross of our Lord Jesus Christ..."],
+      ["Colossians 2:14","Blotting out the handwriting of ordinances that was against us... nailing it to his cross."],
+      ["Philippians 2:8","...he humbled himself, and became obedient unto death, even the death of the cross."],
+      ["1 Peter 2:24","Who his own self bare our sins in his own body on the tree..."],
+      ["Luke 23:33-34","...there they crucified him... Then said Jesus, Father, forgive them; for they know not what they do."],
+      ["Mark 8:34","...Whosoever will come after me, let him deny himself, and take up his cross, and follow me."],
+      ["2 Corinthians 5:21","For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him."],
+      ["Colossians 1:20","And, having made peace through the blood of his cross, by him to reconcile all things unto himself."],
+      ["Hebrews 12:2","...who for the joy that was set before him endured the cross, despising the shame..."],
+      ["Mark 8:34","...Whosoever will come after me, let him deny himself, and take up his cross, and follow me."],
+      ["2 Corinthians 5:21","For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him."],
+      ["Colossians 1:20","And, having made peace through the blood of his cross, by him to reconcile all things unto himself."],
+      ["Hebrews 12:2","...who for the joy that was set before him endured the cross, despising the shame."],
+      ["Isaiah 53:5","But he was wounded for our transgressions, he was bruised for our iniquities... and with his stripes we are healed."],
+      ["John 3:14-15","And as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up."],
+      ["John 19:17-18","And he bearing his cross went forth into a place called... Golgotha: Where they crucified him."],
+      ["Romans 5:8","But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us."],
+      ["1 Corinthians 2:2","For I determined not to know any thing among you, save Jesus Christ, and him crucified."],
+      ["1 Corinthians 15:3","...how that Christ died for our sins according to the scriptures."],
+      ["Galatians 2:20","I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me."],
+      ["Galatians 3:13","Christ hath redeemed us from the curse of the law, being made a curse for us."],
+      ["Philippians 2:8","...he humbled himself, and became obedient unto death, even the death of the cross."],
+      ["1 Peter 2:24","Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness."],
+      ["1 Peter 3:18","For Christ also hath once suffered for sins, the just for the unjust, that he might bring us to God."]],
+    quotes:[["Charles Wesley","Amazing love! How can it be, that Thou, my God, shouldst die for me?"],
+      ["Isaac Watts","When I survey the wondrous cross on which the Prince of glory died, my richest gain I count but loss, and pour contempt on all my pride."]] },
+  { key:"eternal-life", label:"Eternal Life",
+    verses:[["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+      ["John 10:28","And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand."],
+      ["Romans 6:23","For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord."],
+      ["John 11:25-26","I am the resurrection, and the life... whosoever liveth and believeth in me shall never die."],
+      ["1 John 5:11-13","...God hath given to us eternal life, and this life is in his Son... that ye may know that ye have eternal life."],
+      ["Revelation 21:4","And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying..."],
+      ["Titus 1:2","In hope of eternal life, which God, that cannot lie, promised before the world began."],
+      ["John 6:47","Verily, verily, I say unto you, He that believeth on me hath everlasting life."],
+      ["1 Timothy 6:12","Fight the good fight of faith, lay hold on eternal life, whereunto thou art also called."],
+      ["Jude 1:21","Keep yourselves in the love of God, looking for the mercy of our Lord Jesus Christ unto eternal life."],
+      ["Titus 1:2","In hope of eternal life, which God, that cannot lie, promised before the world began."],
+      ["John 6:47","Verily, verily, I say unto you, He that believeth on me hath everlasting life."],
+      ["1 Timothy 6:12","Fight the good fight of faith, lay hold on eternal life, whereunto thou art also called."],
+      ["Jude 1:21","Keep yourselves in the love of God, looking for the mercy of our Lord Jesus Christ unto eternal life."],
+      ["John 3:36","He that believeth on the Son hath everlasting life: and he that believeth not the Son shall not see life."],
+      ["John 5:24","...He that heareth my word, and believeth on him that sent me, hath everlasting life, and shall not come into condemnation."],
+      ["John 6:54","Whoso eateth my flesh, and drinketh my blood, hath eternal life."],
+      ["John 17:3","And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent."],
+      ["Romans 2:7","To them who by patient continuance in well doing seek for glory and honour and immortality, eternal life."],
+      ["Romans 5:21","...even so might grace reign through righteousness unto eternal life by Jesus Christ our Lord."],
+      ["Romans 6:22-23","...ye have your fruit unto holiness, and the end everlasting life. For the wages of sin is death."],
+      ["Galatians 6:8","...he that soweth to the Spirit shall of the Spirit reap life everlasting."],
+      ["1 Timothy 6:19","...that they may lay hold on eternal life."],
+      ["Titus 3:7","That being justified by his grace, we should be made heirs according to the hope of eternal life."],
+      ["1 John 2:25","And this is the promise that he hath promised us, even eternal life."]],
+    quotes:[["John Newton","My memory is nearly gone, but I remember two things: that I am a great sinner, and that Christ is a great Saviour."]] }
+]},
+{ key:"holy-spirit", label:"Holy Spirit", color:"#4C8FA3", icon:ICONS.flame, topics: [
+  { key:"fruit-of-spirit", label:"Fruit of the Spirit",
+    verses:[["Galatians 5:22-23","But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law."],
+      ["John 15:5","I am the vine, ye are the branches... for without me ye can do nothing."],
+      ["Galatians 5:16","Walk in the Spirit, and ye shall not fulfil the lust of the flesh."],
+      ["Ephesians 5:9","(For the fruit of the Spirit is in all goodness and righteousness and truth;)"],
+      ["Matthew 7:17","Even so every good tree bringeth forth good fruit; but a corrupt tree bringeth forth evil fruit."],
+      ["Psalm 1:3","And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season..."],
+      ["John 14:26","But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things."],
+      ["Acts 1:8","...ye shall receive power, after that the Holy Ghost is come upon you..."],
+      ["Romans 5:5","...the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us."],
+      ["Ephesians 5:18","...be filled with the Spirit."],
+      ["John 14:26","But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things."],
+      ["Acts 1:8","...ye shall receive power, after that the Holy Ghost is come upon you."],
+      ["Romans 5:5","...the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us."],
+      ["Ephesians 5:18","...be filled with the Spirit."],
+      ["Galatians 5:24-25","And they that are Christ's have crucified the flesh with the affections and lusts. If we live in the Spirit, let us also walk in the Spirit."],
+      ["2 Peter 1:5-7","...add to your faith virtue; and to virtue knowledge... and to godliness brotherly kindness; and to brotherly kindness charity."],
+      ["Colossians 3:12-14","Put on therefore... kindness, humbleness of mind, meekness, longsuffering... And above all these things put on charity."],
+      ["1 Corinthians 13:4-7","Charity suffereth long, and is kind; charity envieth not."],
+      ["Romans 14:17","For the kingdom of God is not meat and drink; but righteousness, and peace, and joy in the Holy Ghost."],
+      ["2 Timothy 1:7","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
+      ["James 3:17-18","...the wisdom that is from above is first pure, then peaceable, gentle... And the fruit of righteousness is sown in peace."],
+      ["Ephesians 4:2","With all lowliness and meekness, with longsuffering, forbearing one another in love."],
+      ["Philippians 4:5","Let your moderation be known unto all men. The Lord is at hand."],
+      ["Colossians 3:15","And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful."],
+      ["1 Thessalonians 5:16-18","Rejoice evermore. Pray without ceasing. In every thing give thanks."]],
+    quotes:[["John Wesley","Do all the good you can, by all the means you can, in all the ways you can, at all the times you can, to all the people you can, as long as ever you can."]] },
+  { key:"gifts-of-spirit", label:"Gifts of the Spirit",
+    verses:[["1 Corinthians 12:4-7","Now there are diversities of gifts, but the same Spirit... but the manifestation of the Spirit is given to every man to profit withal."],
+      ["Romans 12:6","Having then gifts differing according to the grace that is given to us..."],
+      ["1 Peter 4:10","As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God."],
+      ["1 Corinthians 12:11","But all these worketh that one and the selfsame Spirit, dividing to every man severally as he will."],
+      ["Ephesians 4:11-12","And he gave some, apostles; and some, prophets... for the perfecting of the saints, for the work of the ministry..."],
+      ["1 Corinthians 14:12","...seek that ye may excel to the edifying of the church."],
+      ["Romans 12:4-5","For as we have many members in one body... so we, being many, are one body in Christ."],
+      ["1 Corinthians 12:8-10","For to one is given by the Spirit the word of wisdom; to another the word of knowledge... to another divers kinds of tongues."],
+      ["1 Peter 4:11","If any man speak, let him speak as the oracles of God; if any man minister, let him do it as of the ability which God giveth."],
+      ["Acts 2:4","And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance."],
+      ["Romans 12:4-5","For as we have many members in one body... so we, being many, are one body in Christ."],
+      ["1 Corinthians 12:8-10","For to one is given by the Spirit the word of wisdom; to another the word of knowledge... to another divers kinds of tongues."],
+      ["1 Peter 4:11","If any man speak, let him speak as the oracles of God; if any man minister, let him do it as of the ability which God giveth."],
+      ["Acts 2:4","And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance."],
+      ["1 Corinthians 12:1","Now concerning spiritual gifts, brethren, I would not have you ignorant."],
+      ["1 Corinthians 12:28","And God hath set some in the church, first apostles, secondarily prophets, thirdly teachers, after that miracles."],
+      ["1 Corinthians 13:1-2","Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass."],
+      ["1 Corinthians 14:1","Follow after charity, and desire spiritual gifts, but rather that ye may prophesy."],
+      ["Ephesians 4:7","But unto every one of us is given grace according to the measure of the gift of Christ."],
+      ["Ephesians 4:11-13","And he gave some, apostles; and some, prophets... for the edifying of the body of Christ."],
+      ["1 Timothy 4:14","Neglect not the gift that is in thee, which was given thee by prophecy, with the laying on of the hands of the presbytery."],
+      ["2 Timothy 1:6","...stir up the gift of God, which is in thee by the putting on of my hands."],
+      ["1 Peter 4:10","As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God."],
+      ["Romans 11:29","For the gifts and calling of God are without repentance."],
+      ["1 Corinthians 12:31","But covet earnestly the best gifts: and yet shew I unto you a more excellent way."]],
+    quotes:[["Dwight L. Moody","The Bible was not given for our information, but for our transformation."]] },
+  { key:"walking-in-spirit", label:"Walking in the Spirit",
+    verses:[["Galatians 5:16","Walk in the Spirit, and ye shall not fulfil the lust of the flesh."],
+      ["Galatians 5:25","If we live in the Spirit, let us also walk in the Spirit."],
+      ["Romans 8:1","There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit."],
+      ["Romans 8:14","For as many as are led by the Spirit of God, they are the sons of God."],
+      ["2 Corinthians 5:7","For we walk by faith, not by sight."],
+      ["Ezekiel 36:27","And I will put my spirit within you, and cause you to walk in my statutes..."],
+      ["Galatians 5:18","But if ye be led of the Spirit, ye are not under the law."],
+      ["Romans 8:5","For they that are after the flesh do mind the things of the flesh; but they that are after the Spirit the things of the Spirit."],
+      ["John 3:8","The wind bloweth where it listeth... so is every one that is born of the Spirit."],
+      ["2 Corinthians 3:17","Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty."],
+      ["Galatians 5:18","But if ye be led of the Spirit, ye are not under the law."],
+      ["Romans 8:5","For they that are after the flesh do mind the things of the flesh; but they that are after the Spirit the things of the Spirit."],
+      ["John 3:8","The wind bloweth where it listeth... so is every one that is born of the Spirit."],
+      ["2 Corinthians 3:17","Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty."],
+      ["Romans 8:9","But ye are not in the flesh, but in the Spirit, if so be that the Spirit of God dwell in you."],
+      ["Romans 8:13","...if ye through the Spirit do mortify the deeds of the body, ye shall live."],
+      ["Romans 8:16","The Spirit itself beareth witness with our spirit, that we are the children of God."],
+      ["Galatians 5:17","For the flesh lusteth against the Spirit, and the Spirit against the flesh."],
+      ["Galatians 6:8","For he that soweth to his flesh shall of the flesh reap corruption; but he that soweth to the Spirit shall of the Spirit reap life everlasting."],
+      ["Ephesians 4:30","And grieve not the holy Spirit of God, whereby ye are sealed unto the day of redemption."],
+      ["1 Thessalonians 5:19","Quench not the Spirit."],
+      ["John 6:63","It is the spirit that quickeneth; the flesh profiteth nothing."],
+      ["1 Corinthians 6:19","...your body is the temple of the Holy Ghost which is in you, which ye have of God."],
+      ["Titus 3:5","...he saved us, by the washing of regeneration, and renewing of the Holy Ghost."],
+      ["Zechariah 4:6","...Not by might, nor by power, but by my spirit, saith the LORD of hosts."]],
+    quotes:[["Martin Luther","Faith is a living, daring confidence in God's grace."]] }
+]},
+{ key:"spiritual-growth", label:"Spiritual Growth", color:"#8C7A3D", icon:ICONS.book, topics: [
+  { key:"discipleship", label:"Discipleship",
+    verses:[["Matthew 28:19-20","Go ye therefore, and teach all nations, baptizing them... teaching them to observe all things whatsoever I have commanded you..."],
+      ["Luke 9:23","...If any man will come after me, let him deny himself, and take up his cross daily, and follow me."],
+      ["Matthew 4:19","...Follow me, and I will make you fishers of men."],
+      ["John 8:31","...If ye continue in my word, then are ye my disciples indeed."],
+      ["2 Timothy 2:2","...the same commit thou to faithful men, who shall be able to teach others also."],
+      ["John 13:35","By this shall all men know that ye are my disciples, if ye have love one to another."],
+      ["Philippians 3:10","That I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death."],
+      ["Colossians 2:6-7","As ye have therefore received Christ Jesus the Lord, so walk ye in him: Rooted and built up in him."],
+      ["Matthew 11:29","Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls."],
+      ["Luke 14:27","And whosoever doth not bear his cross, and come after me, cannot be my disciple."],
+      ["Philippians 3:10","That I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death."],
+      ["Colossians 2:6-7","As ye have therefore received Christ Jesus the Lord, so walk ye in him: Rooted and built up in him."],
+      ["Matthew 11:29","Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls."],
+      ["Luke 14:27","And whosoever doth not bear his cross, and come after me, cannot be my disciple."],
+      ["Luke 14:33","So likewise, whosoever he be of you that forsaketh not all that he hath, he cannot be my disciple."],
+      ["Matthew 10:38","And he that taketh not his cross, and followeth after me, is not worthy of me."],
+      ["Mark 1:17-18","...Come ye after me, and I will make you to become fishers of men. And straightway they forsook their nets, and followed him."],
+      ["John 12:26","If any man serve me, let him follow me; and where I am, there shall also my servant be."],
+      ["John 15:8","Herein is my Father glorified, that ye bear much fruit; so shall ye be my disciples."],
+      ["Acts 11:26","...the disciples were called Christians first in Antioch."],
+      ["Romans 8:29","For whom he did foreknow, he also did predestinate to be conformed to the image of his Son."],
+      ["2 Corinthians 3:18","...are changed into the same image from glory to glory, even as by the Spirit of the Lord."],
+      ["Galatians 2:20","I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me."],
+      ["Ephesians 4:15","...may grow up into him in all things, which is the head, even Christ."],
+      ["Hebrews 5:12-14","...ye have need of milk, and not of strong meat... strong meat belongeth to them that are of full age."]],
+    quotes:[["Thomas à Kempis","He to whom the Eternal Word speaks is set free from a multitude of opinions."],
+      ["Dwight L. Moody","Character is what you are in the dark."]] },
+  { key:"wisdom", label:"Wisdom",
+    verses:[["Proverbs 9:10","The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding."],
+      ["James 1:5","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."],
+      ["Proverbs 4:7","Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding."],
+      ["Ecclesiastes 7:12","...wisdom giveth life to them that have it."],
+      ["1 Kings 3:9","Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and bad..."],
+      ["Colossians 3:16","Let the word of Christ dwell in you richly in all wisdom..."],
+      ["Proverbs 2:6","For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."],
+      ["Proverbs 3:13","Happy is the man that findeth wisdom, and the man that getteth understanding."],
+      ["Ecclesiastes 2:26","For God giveth to a man that is good in his sight wisdom, and knowledge, and joy."],
+      ["James 3:17","But the wisdom that is from above is first pure, then peaceable, gentle, and easy to be intreated, full of mercy and good fruits."],
+      ["Proverbs 2:6","For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."],
+      ["Proverbs 3:13","Happy is the man that findeth wisdom, and the man that getteth understanding."],
+      ["Ecclesiastes 2:26","For God giveth to a man that is good in his sight wisdom, and knowledge, and joy."],
+      ["James 3:17","But the wisdom that is from above is first pure, then peaceable, gentle, and easy to be intreated, full of mercy and good fruits."],
+      ["Proverbs 1:7","The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction."],
+      ["Proverbs 8:11","For wisdom is better than rubies; and all the things that may be desired are not to be compared to it."],
+      ["Proverbs 9:9","Give instruction to a wise man, and he will be yet wiser: teach a just man, and he will increase in learning."],
+      ["Proverbs 16:16","How much better is it to get wisdom than gold! and to get understanding rather to be chosen than silver!"],
+      ["Proverbs 19:20","Hear counsel, and receive instruction, that thou mayest be wise in thy latter end."],
+      ["Proverbs 24:3-4","Through wisdom is an house builded; and by understanding it is established."],
+      ["Ecclesiastes 9:10","Whatsoever thy hand findeth to do, do it with thy might."],
+      ["Daniel 12:3","And they that be wise shall shine as the brightness of the firmament."],
+      ["Luke 2:52","And Jesus increased in wisdom and stature, and in favour with God and man."],
+      ["1 Corinthians 1:25","Because the foolishness of God is wiser than men; and the weakness of God is stronger than men."],
+      ["Ephesians 5:15-16","See then that ye walk circumspectly, not as fools, but as wise, Redeeming the time."]],
+    quotes:[["Anselm","I believe in order to understand."],
+      ["Thomas à Kempis","He to whom the Eternal Word speaks is set free from a multitude of opinions."],
+      ["Charles Spurgeon","Discernment is not knowing the difference between right and wrong; it is knowing the difference between right and almost right."]] }
+]},
+{ key:"family-relationships", label:"Family & Relationships", color:"#C97B5A", icon:ICONS.house, topics: [
+  { key:"marriage", label:"Marriage",
+    verses:[["Genesis 2:24","Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh."],
+      ["Ephesians 5:25","Husbands, love your wives, even as Christ also loved the church, and gave himself for it."],
+      ["Ephesians 5:33","...let every one of you in particular so love his wife even as himself; and the wife see that she reverence her husband."],
+      ["Ecclesiastes 4:9-12","Two are better than one... a threefold cord is not quickly broken."],
+      ["1 Corinthians 13:4","Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up."],
+      ["Proverbs 18:22","Whoso findeth a wife findeth a good thing, and obtaineth favour of the LORD."],
+      ["Mark 10:9","What therefore God hath joined together, let not man put asunder."],
+      ["Colossians 3:18-19","Wives, submit yourselves unto your own husbands... Husbands, love your wives, and be not bitter against them."],
+      ["Hebrews 13:4","Marriage is honourable in all, and the bed undefiled."],
+      ["Proverbs 31:10","Who can find a virtuous woman? for her price is far above rubies."],
+      ["Mark 10:9","What therefore God hath joined together, let not man put asunder."],
+      ["Colossians 3:18-19","Wives, submit yourselves unto your own husbands... Husbands, love your wives, and be not bitter against them."],
+      ["Hebrews 13:4","Marriage is honourable in all, and the bed undefiled."],
+      ["Proverbs 31:10","Who can find a virtuous woman? for her price is far above rubies."],
+      ["Genesis 2:18","...It is not good that the man should be alone; I will make him an help meet for him."],
+      ["Proverbs 5:18","Let thy fountain be blessed: and rejoice with the wife of thy youth."],
+      ["Proverbs 18:22","Whoso findeth a wife findeth a good thing, and obtaineth favour of the LORD."],
+      ["Proverbs 19:14","...a prudent wife is from the LORD."],
+      ["Proverbs 31:28","Her children arise up, and call her blessed; her husband also, and he praiseth her."],
+      ["1 Corinthians 7:3","Let the husband render unto the wife due benevolence: and likewise also the wife unto the husband."],
+      ["Ephesians 5:22-23","Wives, submit yourselves unto your own husbands, as unto the Lord. For the husband is the head of the wife."],
+      ["Ephesians 5:31","...they two shall be one flesh."],
+      ["1 Peter 3:7","Likewise, ye husbands, dwell with them according to knowledge, giving honour unto the wife."],
+      ["Malachi 2:14","...yet is she thy companion, and the wife of thy covenant."],
+      ["Matthew 19:6","...they are no more twain, but one flesh. What therefore God hath joined together, let not man put asunder."]],
+    quotes:[["Martin Luther","There is no more lovely, friendly, and charming relationship, communion, or company than a good marriage."]] },
+  { key:"parenting", label:"Parenting",
+    verses:[["Proverbs 22:6","Train up a child in the way he should go: and when he is old, he will not depart from it."],
+      ["Deuteronomy 6:6-7","...thou shalt teach them diligently unto thy children..."],
+      ["Ephesians 6:4","And, ye fathers, provoke not your children to wrath: but bring them up in the nurture and admonition of the Lord."],
+      ["Proverbs 29:17","Correct thy son, and he shall give thee rest; yea, he shall give delight unto thy soul."],
+      ["Psalm 127:3","Lo, children are an heritage of the LORD: and the fruit of the womb is his reward."],
+      ["Proverbs 22:15","Foolishness is bound in the heart of a child; but the rod of correction shall drive it far from him."],
+      ["Psalm 78:4","...shewing to the generation to come the praises of the LORD... and his wonderful works that he hath done."],
+      ["Proverbs 13:24","He that spareth his rod hateth his son: but he that loveth him chasteneth him betimes."],
+      ["Joshua 24:15","...as for me and my house, we will serve the LORD."],
+      ["3 John 1:4","I have no greater joy than to hear that my children walk in truth."],
+      ["Psalm 78:4","...shewing to the generation to come the praises of the LORD... and his wonderful works that he hath done."],
+      ["Proverbs 13:24","He that spareth his rod hateth his son: but he that loveth him chasteneth him betimes."],
+      ["Joshua 24:15","...as for me and my house, we will serve the LORD."],
+      ["3 John 1:4","I have no greater joy than to hear that my children walk in truth."],
+      ["Deuteronomy 4:9","...teach them thy sons, and thy sons' sons."],
+      ["Deuteronomy 11:19","And ye shall teach them your children, speaking of them when thou sittest in thine house."],
+      ["Psalm 127:4-5","As arrows are in the hand of a mighty man; so are children of the youth. Happy is the man that hath his quiver full of them."],
+      ["Psalm 128:3","...thy children like olive plants round about thy table."],
+      ["Proverbs 1:8","My son, hear the instruction of thy father, and forsake not the law of thy mother."],
+      ["Proverbs 20:7","The just man walketh in his integrity: his children are blessed after him."],
+      ["Proverbs 23:24","The father of the righteous shall greatly rejoice: and he that begetteth a wise child shall have joy of him."],
+      ["Isaiah 54:13","And all thy children shall be taught of the LORD; and great shall be the peace of thy children."],
+      ["Mark 10:14","...Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God."],
+      ["Ephesians 6:4","And, ye fathers, provoke not your children to wrath: but bring them up in the nurture and admonition of the Lord."],
+      ["Colossians 3:21","Fathers, provoke not your children to anger, lest they be discouraged."]],
+    quotes:[["John Wesley","Do all the good you can, by all the means you can, in all the ways you can, at all the times you can, to all the people you can, as long as ever you can."]] },
+  { key:"family", label:"Family",
+    verses:[["Joshua 24:15","...as for me and my house, we will serve the LORD."],
+      ["Ephesians 6:1-4","Children, obey your parents in the Lord: for this is right... And, ye fathers, provoke not your children to wrath: but bring them up in the nurture and admonition of the Lord."],
+      ["Proverbs 22:6","Train up a child in the way he should go: and when he is old, he will not depart from it."],
+      ["Psalm 127:3","Lo, children are an heritage of the LORD: and the fruit of the womb is his reward."],
+      ["Deuteronomy 6:6-7","And these words... thou shalt teach them diligently unto thy children..."],
+      ["Malachi 4:6","And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers..."],
+      ["Psalm 133:1","Behold, how good and how pleasant it is for brethren to dwell together in unity!"],
+      ["1 Timothy 5:8","But if any provide not for his own, and specially for those of his own house, he hath denied the faith."],
+      ["Genesis 18:19","For I know him, that he will command his children and his household after him, and they shall keep the way of the LORD."],
+      ["Ephesians 5:21","Submitting yourselves one to another in the fear of God."],
+      ["Psalm 133:1","Behold, how good and how pleasant it is for brethren to dwell together in unity!"],
+      ["1 Timothy 5:8","But if any provide not for his own, and specially for those of his own house, he hath denied the faith."],
+      ["Genesis 18:19","For I know him, that he will command his children and his household after him, and they shall keep the way of the LORD."],
+      ["Ephesians 5:21","Submitting yourselves one to another in the fear of God."],
+      ["Genesis 12:2-3","And I will make of thee a great nation, and I will bless thee... and in thee shall all families of the earth be blessed."],
+      ["Exodus 20:12","Honour thy father and thy mother: that thy days may be long upon the land."],
+      ["Deuteronomy 6:4-7","Hear, O Israel: The LORD our God is one LORD... teach them diligently unto thy children."],
+      ["Joshua 4:6-7","...ye shall answer your children... These stones shall be for a memorial unto the children of Israel for ever."],
+      ["Psalm 68:6","God setteth the solitary in families."],
+      ["Psalm 103:17","But the mercy of the LORD is from everlasting to everlasting upon them that fear him, and his righteousness unto children's children."],
+      ["Proverbs 17:6","Children's children are the crown of old men; and the glory of children are their fathers."],
+      ["Acts 16:31","...Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house."],
+      ["Ephesians 3:14-15","...I bow my knees unto the Father of our Lord Jesus Christ, Of whom the whole family in heaven and earth is named."],
+      ["1 Timothy 3:4-5","One that ruleth well his own house, having his children in subjection with all gravity."],
+      ["Ephesians 6:1-2","Children, obey your parents in the Lord: for this is right. Honour thy father and mother."]],
+    quotes:[["Martin Luther","There is no more lovely, friendly, and charming relationship, communion, or company than a good marriage."]] },
+  { key:"friendship", label:"Friendship",
+    verses:[["Proverbs 17:17","A friend loveth at all times, and a brother is born for adversity."],
+      ["Proverbs 27:17","Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."],
+      ["John 15:13","Greater love hath no man than this, that a man lay down his life for his friends."],
+      ["Ecclesiastes 4:9-10","Two are better than one... for if they fall, the one will lift up his fellow."],
+      ["Proverbs 18:24","A man that hath friends must shew himself friendly: and there is a friend that sticketh closer than a brother."],
+      ["1 Samuel 18:1","...the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul."],
+      ["Proverbs 27:9","Ointment and perfume rejoice the heart: so doth the sweetness of a man's friend by hearty counsel."],
+      ["1 Thessalonians 5:11","Wherefore comfort yourselves together, and edify one another, even as also ye do."],
+      ["Romans 12:10","Be kindly affectioned one to another with brotherly love; in honour preferring one another."],
+      ["Proverbs 27:6","Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."],
+      ["Proverbs 27:9","Ointment and perfume rejoice the heart: so doth the sweetness of a man's friend by hearty counsel."],
+      ["1 Thessalonians 5:11","Wherefore comfort yourselves together, and edify one another, even as also ye do."],
+      ["Romans 12:10","Be kindly affectioned one to another with brotherly love; in honour preferring one another."],
+      ["Proverbs 27:6","Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."],
+      ["Proverbs 17:9","He that covereth a transgression seeketh love; but he that repeateth a matter separateth very friends."],
+      ["Proverbs 18:19","A brother offended is harder to be won than a strong city."],
+      ["Proverbs 22:24-25","Make no friendship with an angry man; and with a furious man thou shalt not go."],
+      ["Proverbs 27:10","Thine own friend, and thy father's friend, forsake not."],
+      ["Proverbs 27:17","Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."],
+      ["Ecclesiastes 4:9-10","Two are better than one; because they have a good reward for their labour."],
+      ["1 Samuel 20:17","And Jonathan caused David to swear again, because he loved him: for he loved him as he loved his own soul."],
+      ["John 15:14-15","Ye are my friends, if ye do whatsoever I command you... I have called you friends."],
+      ["Galatians 6:2","Bear ye one another's burdens, and so fulfil the law of Christ."],
+      ["Hebrews 10:24","And let us consider one another to provoke unto love and to good works."],
+      ["James 2:23","...Abraham believed God, and it was imputed unto him for righteousness: and he was called the Friend of God."]],
+    quotes:[] }
+]},
+{ key:"church-ministry", label:"Church & Ministry", color:"#3D5A80", icon:ICONS.chapel, topics: [
+  { key:"church", label:"Church",
+    verses:[["Matthew 16:18","...upon this rock I will build my church; and the gates of hell shall not prevail against it."],
+      ["Hebrews 10:25","Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another..."],
+      ["Acts 2:42","And they continued stedfastly in the apostles' doctrine and fellowship, and in breaking of bread, and in prayers."],
+      ["Ephesians 4:16","From whom the whole body fitly joined together and compacted by that which every joint supplieth... maketh increase of the body..."],
+      ["1 Corinthians 12:27","Now ye are the body of Christ, and members in particular."],
+      ["Colossians 1:18","And he is the head of the body, the church..."],
+      ["Acts 2:47","...And the Lord added to the church daily such as should be saved."],
+      ["1 Corinthians 3:11","For other foundation can no man lay than that is laid, which is Jesus Christ."],
+      ["Ephesians 2:19-20","...ye are fellowcitizens with the saints, and of the household of God; built upon the foundation of the apostles and prophets, Jesus Christ himself being the chief corner stone."],
+      ["Matthew 18:20","For where two or three are gathered together in my name, there am I in the midst of them."],
+      ["Acts 2:47","...And the Lord added to the church daily such as should be saved."],
+      ["1 Corinthians 3:11","For other foundation can no man lay than that is laid, which is Jesus Christ."],
+      ["Ephesians 2:19-20","...ye are fellowcitizens with the saints, and of the household of God; built upon the foundation of the apostles and prophets."],
+      ["Matthew 18:20","For where two or three are gathered together in my name, there am I in the midst of them."],
+      ["Acts 2:44-46","And all that believed were together, and had all things common... continuing daily with one accord in the temple."],
+      ["Acts 20:28","Take heed therefore unto yourselves, and to all the flock, over the which the Holy Ghost hath made you overseers, to feed the church of God."],
+      ["Romans 12:5","So we, being many, are one body in Christ, and every one members one of another."],
+      ["1 Corinthians 12:12-14","For as the body is one, and hath many members... so also is Christ."],
+      ["1 Corinthians 12:25-26","...the members should have the same care one for another. And whether one member suffer, all the members suffer with it."],
+      ["Ephesians 1:22-23","And hath put all things under his feet, and gave him to be the head over all things to the church, Which is his body."],
+      ["Ephesians 4:4-5","There is one body, and one Spirit... One Lord, one faith, one baptism."],
+      ["Ephesians 5:25","Husbands, love your wives, even as Christ also loved the church, and gave himself for it."],
+      ["Colossians 1:24","...for his body's sake, which is the church."],
+      ["1 Timothy 3:15","...the house of God, which is the church of the living God, the pillar and ground of the truth."],
+      ["Revelation 1:20","...the seven candlesticks which thou sawest are the seven churches."]],
+    quotes:[["Cyprian of Carthage","He can no longer have God for his Father, who has not the Church for his mother."]] },
+  { key:"leadership", label:"Leadership",
+    verses:[["Mark 10:43","...whosoever will be great among you, shall be your minister."],
+      ["1 Timothy 3:1-2","...if a man desire the office of a bishop, he desireth a good work. A bishop then must be blameless..."],
+      ["Proverbs 11:14","Where no counsel is, the people fall: but in the multitude of counsellors there is safety."],
+      ["Joshua 1:9","Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee..."],
+      ["1 Peter 5:2-3","Feed the flock of God which is among you, taking the oversight thereof... being ensamples to the flock."],
+      ["Nehemiah 2:18","...So they said, Let us rise up and build. So they strengthened their hands for this good work."],
+      ["Titus 1:7-9","For a bishop must be blameless, as the steward of God... Holding fast the faithful word as he hath been taught."],
+      ["1 Timothy 4:12","Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity."],
+      ["Exodus 18:21","...provide out of all the people able men, such as fear God, men of truth, hating covetousness; and place such over them."],
+      ["Hebrews 13:17","Obey them that have the rule over you, and submit yourselves: for they watch for your souls."],
+      ["Titus 1:7-9","For a bishop must be blameless, as the steward of God... Holding fast the faithful word as he hath been taught."],
+      ["1 Timothy 4:12","Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity."],
+      ["Exodus 18:21","...provide out of all the people able men, such as fear God, men of truth, hating covetousness; and place such over them."],
+      ["Hebrews 13:17","Obey them that have the rule over you, and submit yourselves: for they watch for your souls."],
+      ["Numbers 27:16-17","Let the LORD... set a man over the congregation, Which may go out before them, and which may go in before them."],
+      ["Deuteronomy 1:13","Take you wise men, and understanding, and known among your tribes, and I will make them rulers over you."],
+      ["1 Samuel 16:7","...for the LORD seeth not as man seeth; for man looketh on the outward appearance, but the LORD looketh on the heart."],
+      ["1 Kings 3:9","Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and bad."],
+      ["Proverbs 29:2","When the righteous are in authority, the people rejoice: but when the wicked beareth rule, the people mourn."],
+      ["Jeremiah 3:15","And I will give you pastors according to mine heart, which shall feed you with knowledge and understanding."],
+      ["Matthew 20:26-28","...whosoever will be great among you, let him be your minister... even as the Son of man came not to be ministered unto, but to minister."],
+      ["Acts 6:3","...look ye out among you seven men of honest report, full of the Holy Ghost and wisdom, whom we may appoint over this business."],
+      ["1 Timothy 3:1-2","...if a man desire the office of a bishop, he desireth a good work. A bishop then must be blameless."],
+      ["1 Peter 5:2-3","Feed the flock of God which is among you, taking the oversight thereof... being ensamples to the flock."],
+      ["1 Peter 5:4","And when the chief Shepherd shall appear, ye shall receive a crown of glory that fadeth not away."]],
+    quotes:[["John Wesley","Do all the good you can, by all the means you can, in all the ways you can, at all the times you can, to all the people you can, as long as ever you can."]] },
+  { key:"evangelism", label:"Evangelism",
+    verses:[["Mark 16:15","...Go ye into all the world, and preach the gospel to every creature."],
+      ["Romans 10:14","How then shall they call on him in whom they have not believed?... and how shall they hear without a preacher?"],
+      ["Acts 1:8","...ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth."],
+      ["2 Corinthians 5:20","Now then we are ambassadors for Christ... be ye reconciled to God."],
+      ["Romans 1:16","For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth..."],
+      ["Matthew 28:19-20","Go ye therefore, and teach all nations, baptizing them... teaching them to observe all things whatsoever I have commanded you..."],
+      ["Luke 19:10","For the Son of man is come to seek and to save that which was lost."],
+      ["Romans 10:15","...How beautiful are the feet of them that preach the gospel of peace..."],
+      ["2 Timothy 4:2","Preach the word; be instant in season, out of season; reprove, rebuke, exhort with all longsuffering and doctrine."],
+      ["Matthew 9:37-38","The harvest truly is plenteous, but the labourers are few; Pray ye therefore the Lord of the harvest, that he will send forth labourers."],
+      ["Luke 19:10","For the Son of man is come to seek and to save that which was lost."],
+      ["Romans 10:15","...How beautiful are the feet of them that preach the gospel of peace."],
+      ["2 Timothy 4:2","Preach the word; be instant in season, out of season; reprove, rebuke, exhort with all longsuffering and doctrine."],
+      ["Matthew 9:37-38","The harvest truly is plenteous, but the labourers are few; Pray ye therefore the Lord of the harvest, that he will send forth labourers."],
+      ["Matthew 5:14-16","Ye are the light of the world... Let your light so shine before men, that they may see your good works, and glorify your Father."],
+      ["Matthew 28:18-19","...All power is given unto me in heaven and in earth. Go ye therefore, and teach all nations."],
+      ["Mark 5:19","...Go home to thy friends, and tell them how great things the Lord hath done for thee."],
+      ["Luke 24:47","And that repentance and remission of sins should be preached in his name among all nations, beginning at Jerusalem."],
+      ["John 4:35","...Say not ye, There are yet four months, and then cometh harvest? behold... the fields; for they are white already to harvest."],
+      ["Acts 4:20","For we cannot but speak the things which we have seen and heard."],
+      ["Acts 8:4","Therefore they that were scattered abroad went every where preaching the word."],
+      ["1 Corinthians 9:16","...woe is unto me, if I preach not the gospel!"],
+      ["1 Corinthians 9:22","...I am made all things to all men, that I might by all means save some."],
+      ["2 Corinthians 5:18-19","...God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation."],
+      ["1 Peter 3:15","...be ready always to give an answer to every man that asketh you a reason of the hope that is in you."]],
+    quotes:[["Hudson Taylor","God's work done in God's way will never lack God's supply."]] }
+]},
+{ key:"character", label:"Character", color:"#5B7A5B", icon:ICONS.compass, topics: [
+  { key:"honesty", label:"Honesty",
+    verses:[["Proverbs 12:22","Lying lips are abomination to the LORD: but they that deal truly are his delight."],
+      ["Ephesians 4:25","Wherefore putting away lying, speak every man truth with his neighbour..."],
+      ["Proverbs 11:3","The integrity of the upright shall guide them..."],
+      ["Colossians 3:9","Lie not one to another, seeing that ye have put off the old man with his deeds."],
+      ["Proverbs 24:26","Every man shall kiss his lips that giveth a right answer."],
+      ["Zechariah 8:16","...Speak ye every man the truth to his neighbour..."],
+      ["Proverbs 10:9","He that walketh uprightly walketh surely: but he that perverteth his ways shall be known."],
+      ["Exodus 20:16","Thou shalt not bear false witness against thy neighbour."],
+      ["Psalm 15:1-2","LORD, who shall abide in thy tabernacle?... He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart."],
+      ["Proverbs 12:19","The lip of truth shall be established for ever: but a lying tongue is but for a moment."],
+      ["Proverbs 10:9","He that walketh uprightly walketh surely: but he that perverteth his ways shall be known."],
+      ["Exodus 20:16","Thou shalt not bear false witness against thy neighbour."],
+      ["Psalm 15:1-2","LORD, who shall abide in thy tabernacle?... He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart."],
+      ["Proverbs 12:19","The lip of truth shall be established for ever: but a lying tongue is but for a moment."],
+      ["Leviticus 19:11","Ye shall not steal, neither deal falsely, neither lie one to another."],
+      ["Proverbs 11:1","A false balance is abomination to the LORD: but a just weight is his delight."],
+      ["Proverbs 12:22","Lying lips are abomination to the LORD: but they that deal truly are his delight."],
+      ["Proverbs 16:11","A just weight and balance are the LORD's: all the weights of the bag are his work."],
+      ["Proverbs 20:7","The just man walketh in his integrity: his children are blessed after him."],
+      ["Proverbs 21:3","To do justice and judgment is more acceptable to the LORD than sacrifice."],
+      ["Zechariah 8:16","...Speak ye every man the truth to his neighbour; execute the judgment of truth and peace in your gates."],
+      ["John 8:32","And ye shall know the truth, and the truth shall make you free."],
+      ["Ephesians 4:15","...speaking the truth in love, may grow up into him in all things, which is the head, even Christ."],
+      ["Ephesians 4:25","Wherefore putting away lying, speak every man truth with his neighbour."],
+      ["Colossians 3:9","Lie not one to another, seeing that ye have put off the old man with his deeds."]],
+    quotes:[["Dwight L. Moody","Character is what you are in the dark."]] },
+  { key:"courage", label:"Courage",
+    verses:[["Joshua 1:9","Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee..."],
+      ["Deuteronomy 31:6","Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee..."],
+      ["1 Corinthians 16:13","Watch ye, stand fast in the faith, quit you like men, be strong."],
+      ["Psalm 27:14","Wait on the LORD: be of good courage, and he shall strengthen thine heart..."],
+      ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."],
+      ["2 Timothy 1:7","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
+      ["1 Chronicles 28:20","...be strong and of good courage, and do it: fear not, nor be dismayed: for the LORD God will not fail thee."],
+      ["Acts 4:13","...they saw the boldness of Peter and John... they marvelled; and they took knowledge of them, that they had been with Jesus."],
+      ["Philippians 1:28","And in nothing terrified by your adversaries..."],
+      ["Psalm 56:3","What time I am afraid, I will trust in thee."],
+      ["1 Chronicles 28:20","...be strong and of good courage, and do it: fear not, nor be dismayed: for the LORD God will not fail thee."],
+      ["Acts 4:13","...they saw the boldness of Peter and John... they marvelled; and they took knowledge of them, that they had been with Jesus."],
+      ["Philippians 1:28","And in nothing terrified by your adversaries."],
+      ["Psalm 56:3","What time I am afraid, I will trust in thee."],
+      ["Joshua 10:25","...Fear not, nor be dismayed, be strong and of good courage: for thus shall the LORD do to all your enemies."],
+      ["1 Samuel 17:45","...Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts."],
+      ["2 Chronicles 32:7","Be strong and courageous, be not afraid nor dismayed for the king of Assyria."],
+      ["Psalm 3:6","I will not be afraid of ten thousands of people, that have set themselves against me round about."],
+      ["Psalm 27:3","Though an host should encamp against me, my heart shall not fear."],
+      ["Proverbs 28:1","The wicked flee when no man pursueth: but the righteous are bold as a lion."],
+      ["Isaiah 41:13","For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee."],
+      ["Daniel 3:16-18","...our God whom we serve is able to deliver us... But if not, be it known unto thee, O king, that we will not serve thy gods."],
+      ["Matthew 14:27","...It is I; be not afraid."],
+      ["1 Corinthians 16:13","Watch ye, stand fast in the faith, quit you like men, be strong."],
+      ["Ephesians 6:10","Finally, my brethren, be strong in the Lord, and in the power of his might."]],
+    quotes:[["Polycarp","Eighty and six years have I served him, and he never once wronged me; how then can I blaspheme my King who saved me?"]] },
+  { key:"kindness", label:"Kindness",
+    verses:[["Ephesians 4:32","And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."],
+      ["Colossians 3:12","Put on therefore, as the elect of God... kindness, humbleness of mind, meekness, longsuffering."],
+      ["Proverbs 19:17","He that hath pity upon the poor lendeth unto the LORD..."],
+      ["Galatians 6:10","As we have therefore opportunity, let us do good unto all men..."],
+      ["Luke 6:35","...be ye therefore merciful, as your Father also is merciful: for he is kind unto the unthankful and to the evil."],
+      ["1 Thessalonians 5:15","See that none render evil for evil unto any man; but ever follow that which is good..."],
+      ["Titus 3:4-5","But after that the kindness and love of God our Saviour toward man appeared... he saved us."],
+      ["Proverbs 11:17","The merciful man doeth good to his own soul: but he that is cruel troubleth his own flesh."],
+      ["Micah 6:8","...what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+      ["Romans 12:20","Therefore if thine enemy hunger, feed him; if he thirst, give him drink."],
+      ["Titus 3:4-5","But after that the kindness and love of God our Saviour toward man appeared... he saved us."],
+      ["Proverbs 11:17","The merciful man doeth good to his own soul: but he that is cruel troubleth his own flesh."],
+      ["Micah 6:8","...what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+      ["Romans 12:20","Therefore if thine enemy hunger, feed him; if he thirst, give him drink."],
+      ["Ruth 2:12","The LORD recompense thy work, and a full reward be given thee of the LORD God of Israel."],
+      ["Proverbs 3:3","Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart."],
+      ["Proverbs 21:21","He that followeth after righteousness and mercy findeth life, righteousness, and honour."],
+      ["Proverbs 31:20","She stretcheth out her hand to the poor; yea, she reacheth forth her hands to the needy."],
+      ["Zechariah 7:9","...Execute true judgment, and shew mercy and compassions every man to his brother."],
+      ["Luke 6:36","Be ye therefore merciful, as your Father also is merciful."],
+      ["Acts 9:36","...Dorcas: this woman was full of good works and almsdeeds which she did."],
+      ["Romans 12:13","Distributing to the necessity of saints; given to hospitality."],
+      ["Galatians 6:9-10","And let us not be weary in well doing... let us do good unto all men."],
+      ["Ephesians 4:32","And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."],
+      ["Colossians 3:12","Put on therefore, as the elect of God... kindness, humbleness of mind, meekness, longsuffering."]],
+    quotes:[["John Wesley","Do all the good you can, by all the means you can, in all the ways you can, at all the times you can, to all the people you can, as long as ever you can."]] },
+  { key:"joy", label:"Joy",
+    verses:[["Nehemiah 8:10","...for the joy of the LORD is your strength."],
+      ["Psalm 16:11","...in thy presence is fulness of joy; at thy right hand there are pleasures for evermore."],
+      ["John 15:11","These things have I spoken unto you, that my joy might remain in you, and that your joy might be full."],
+      ["Galatians 5:22","But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith."],
+      ["Psalm 30:5","...weeping may endure for a night, but joy cometh in the morning."],
+      ["James 1:2","My brethren, count it all joy when ye fall into divers temptations..."],
+      ["Psalm 126:5","They that sow in tears shall reap in joy."],
+      ["Romans 15:13","Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."],
+      ["Habakkuk 3:18","Yet I will rejoice in the LORD, I will joy in the God of my salvation."],
+      ["Philippians 4:4","Rejoice in the Lord alway: and again I say, Rejoice."],
+      ["Psalm 126:5","They that sow in tears shall reap in joy."],
+      ["Romans 15:13","Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."],
+      ["Habakkuk 3:18","Yet I will rejoice in the LORD, I will joy in the God of my salvation."],
+      ["Philippians 4:4","Rejoice in the Lord alway: and again I say, Rejoice."],
+      ["1 Chronicles 16:27","Glory and honour are in his presence; strength and gladness are in his place."],
+      ["Psalm 4:7","Thou hast put gladness in my heart, more than in the time that their corn and their wine increased."],
+      ["Psalm 5:11","...let them ever shout for joy, because thou defendest them: let them also that love thy name be joyful in thee."],
+      ["Psalm 32:11","Be glad in the LORD, and rejoice, ye righteous: and shout for joy, all ye that are upright in heart."],
+      ["Psalm 66:1","Make a joyful noise unto God, all ye lands."],
+      ["Isaiah 12:3","Therefore with joy shall ye draw water out of the wells of salvation."],
+      ["Isaiah 35:10","...they shall obtain gladness and joy; and sorrow and sighing shall flee away."],
+      ["Isaiah 61:3","...to give unto them beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness."],
+      ["Zephaniah 3:17","The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy."],
+      ["Luke 2:10","...I bring you good tidings of great joy, which shall be to all people."],
+      ["1 Peter 1:8","...ye rejoice with joy unspeakable and full of glory."]],
+    quotes:[["Julian of Norwich","All shall be well, and all shall be well, and all manner of thing shall be well."]] },
+  { key:"peace", label:"Peace",
+    verses:[["Philippians 4:6-7","Be careful for nothing... And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."],
+      ["Isaiah 26:3","Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."],
+      ["Numbers 6:24-26","The LORD bless thee, and keep thee: The LORD make his face shine upon thee... and give thee peace."],
+      ["Romans 5:1","Therefore being justified by faith, we have peace with God through our Lord Jesus Christ."],
+      ["John 16:33","These things I have spoken unto you, that in me ye might have peace... be of good cheer; I have overcome the world."],
+      ["Psalm 4:8","I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."],
+      ["Isaiah 9:6","...his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."],
+      ["Colossians 1:20","And, having made peace through the blood of his cross, by him to reconcile all things unto himself."],
+      ["2 Thessalonians 3:16","Now the Lord of peace himself give you peace always by all means."],
+      ["Mark 4:39","...Peace, be still. And the wind ceased, and there was a great calm."],
+      ["Isaiah 9:6","...his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."],
+      ["Colossians 1:20","And, having made peace through the blood of his cross, by him to reconcile all things unto himself."],
+      ["2 Thessalonians 3:16","Now the Lord of peace himself give you peace always by all means."],
+      ["Mark 4:39","...Peace, be still. And the wind ceased, and there was a great calm."],
+      ["Psalm 29:11","The LORD will give strength unto his people; the LORD will bless his people with peace."],
+      ["Psalm 34:14","Depart from evil, and do good; seek peace, and pursue it."],
+      ["Psalm 119:165","Great peace have they which love thy law: and nothing shall offend them."],
+      ["Proverbs 3:1-2","...for length of days, and long life, and peace, shall they add to thee."],
+      ["Proverbs 16:7","When a man's ways please the LORD, he maketh even his enemies to be at peace with him."],
+      ["Isaiah 32:17","And the work of righteousness shall be peace; and the effect of righteousness quietness and assurance for ever."],
+      ["Isaiah 48:18","O that thou hadst hearkened to my commandments! then had thy peace been as a river."],
+      ["Matthew 5:9","Blessed are the peacemakers: for they shall be called the children of God."],
+      ["Romans 8:6","...to be spiritually minded is life and peace."],
+      ["Romans 12:18","If it be possible, as much as lieth in you, live peaceably with all men."],
+      ["Ephesians 2:14","For he is our peace, who hath made both one, and hath broken down the middle wall of partition between us."]],
+    quotes:[["Teresa of Ávila","Let nothing disturb you, let nothing frighten you; all things are passing, God never changes; God alone suffices."],
+      ["Augustine","Our heart is restless until it rests in you."]] }
+]},
+{ key:"trials-encouragement", label:"Trials & Encouragement", color:"#9C6B7A", icon:ICONS.dove, topics: [
+  { key:"suffering", label:"Suffering",
+    verses:[["Romans 8:18","For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us."],
+      ["1 Peter 4:12-13","Beloved, think it not strange concerning the fiery trial... but rejoice, inasmuch as ye are partakers of Christ's sufferings."],
+      ["2 Corinthians 4:17","For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory."],
+      ["James 1:2-3","My brethren, count it all joy when ye fall into divers temptations; Knowing this, that the trying of your faith worketh patience."],
+      ["Job 23:10","But he knoweth the way that I take: when he hath tried me, I shall come forth as gold."],
+      ["1 Peter 5:10","But the God of all grace... after that ye have suffered a while, make you perfect, stablish, strengthen, settle you."],
+      ["Philippians 1:29","For unto you it is given in the behalf of Christ, not only to believe on him, but also to suffer for his sake."],
+      ["2 Corinthians 1:5","For as the sufferings of Christ abound in us, so our consolation also aboundeth by Christ."],
+      ["Psalm 34:19","Many are the afflictions of the righteous: but the LORD delivereth him out of them all."],
+      ["Romans 5:3-4","...tribulation worketh patience; And patience, experience; and experience, hope."],
+      ["Philippians 1:29","For unto you it is given in the behalf of Christ, not only to believe on him, but also to suffer for his sake."],
+      ["2 Corinthians 1:5","For as the sufferings of Christ abound in us, so our consolation also aboundeth by Christ."],
+      ["Psalm 34:19","Many are the afflictions of the righteous: but the LORD delivereth him out of them all."],
+      ["Romans 5:3-4","...tribulation worketh patience; And patience, experience; and experience, hope."],
+      ["Job 5:17-18","Happy is the man whom God correcteth... For he maketh sore, and bindeth up: he woundeth, and his hands make whole."],
+      ["Psalm 119:71","It is good for me that I have been afflicted; that I might learn thy statutes."],
+      ["Isaiah 43:2","When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee."],
+      ["Isaiah 63:9","In all their affliction he was afflicted, and the angel of his presence saved them."],
+      ["Matthew 5:11-12","Blessed are ye, when men shall revile you, and persecute you... Rejoice, and be exceeding glad."],
+      ["John 16:20","...ye shall be sorrowful, but your sorrow shall be turned into joy."],
+      ["John 16:33","...In the world ye shall have tribulation: but be of good cheer; I have overcome the world."],
+      ["Romans 8:17-18","...if so be that we suffer with him, that we may be also glorified together."],
+      ["2 Corinthians 4:8-9","We are troubled on every side, yet not distressed; we are perplexed, but not in despair."],
+      ["1 Peter 4:12-13","...think it not strange concerning the fiery trial... but rejoice, inasmuch as ye are partakers of Christ's sufferings."],
+      ["1 Peter 5:10","But the God of all grace... after that ye have suffered a while, make you perfect, stablish, strengthen, settle you."]],
+    quotes:[["Charles Spurgeon","Every affliction is medicine which our gracious Physician prescribes because we need it."]] },
+  { key:"anxiety", label:"Anxiety",
+    verses:[["Philippians 4:6-7","Be careful for nothing... the peace of God... shall keep your hearts and minds through Christ Jesus."],
+      ["1 Peter 5:7","Casting all your care upon him; for he careth for you."],
+      ["Matthew 6:34","Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself..."],
+      ["Psalm 55:22","Cast thy burden upon the LORD, and he shall sustain thee..."],
+      ["Isaiah 26:3","Thou wilt keep him in perfect peace, whose mind is stayed on thee..."],
+      ["John 14:27","Peace I leave with you, my peace I give unto you... Let not your heart be troubled, neither let it be afraid."],
+      ["Proverbs 12:25","Heaviness in the heart of man maketh it stoop: but a good word maketh it glad."],
+      ["Psalm 94:19","In the multitude of my thoughts within me thy comforts delight my soul."],
+      ["Matthew 6:27","Which of you by taking thought can add one cubit unto his stature?"],
+      ["1 Peter 5:6-7","Humble yourselves therefore under the mighty hand of God... Casting all your care upon him; for he careth for you."],
+      ["Proverbs 12:25","Heaviness in the heart of man maketh it stoop: but a good word maketh it glad."],
+      ["Psalm 94:19","In the multitude of my thoughts within me thy comforts delight my soul."],
+      ["Matthew 6:27","Which of you by taking thought can add one cubit unto his stature?"],
+      ["1 Peter 5:6-7","Humble yourselves therefore under the mighty hand of God... Casting all your care upon him; for he careth for you."],
+      ["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+      ["Psalm 56:3-4","What time I am afraid, I will trust in thee... I will not fear what flesh can do unto me."],
+      ["Psalm 62:8","Trust in him at all times; ye people, pour out your heart before him: God is a refuge for us."],
+      ["Proverbs 3:5-6","Trust in the LORD with all thine heart; and lean not unto thine own understanding."],
+      ["Isaiah 41:13","For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee."],
+      ["Matthew 11:28-30","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+      ["Luke 12:25-26","And which of you with taking thought can add to his stature one cubit?"],
+      ["John 14:1","Let not your heart be troubled: ye believe in God, believe also in me."],
+      ["Romans 8:28","And we know that all things work together for good to them that love God."],
+      ["Philippians 4:6-7","Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."],
+      ["Psalm 27:1","The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?"]],
+    quotes:[["Charles Spurgeon","Anxiety does not empty tomorrow of its sorrow; it empties today of its strength."],
+      ["George Müller","The beginning of anxiety is the end of faith, and the beginning of true faith is the end of anxiety."]] },
+  { key:"fear", label:"Fear",
+    verses:[["2 Timothy 1:7","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
+      ["Psalm 34:4","I sought the LORD, and he heard me, and delivered me from all my fears."],
+      ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."],
+      ["Psalm 27:1","The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?"],
+      ["1 John 4:18","There is no fear in love; but perfect love casteth out fear..."],
+      ["Joshua 1:9","Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed..."],
+      ["Deuteronomy 31:8","And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed."],
+      ["Isaiah 43:1","...Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."],
+      ["Psalm 118:6","The LORD is on my side; I will not fear: what can man do unto me?"],
+      ["Matthew 10:28","And fear not them which kill the body, but are not able to kill the soul."],
+      ["Deuteronomy 31:8","And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed."],
+      ["Isaiah 43:1","...Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."],
+      ["Psalm 118:6","The LORD is on my side; I will not fear: what can man do unto me?"],
+      ["Matthew 10:28","And fear not them which kill the body, but are not able to kill the soul."],
+      ["Genesis 15:1","...Fear not, Abram: I am thy shield, and thy exceeding great reward."],
+      ["Deuteronomy 3:22","Ye shall not fear them: for the LORD your God he shall fight for you."],
+      ["Joshua 1:5","...as I was with Moses, so I will be with thee: I will not fail thee, nor forsake thee."],
+      ["Psalm 23:4","Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me."],
+      ["Psalm 46:2","Therefore will not we fear, though the earth be removed, and though the mountains be carried into the midst of the sea."],
+      ["Psalm 91:5-6","Thou shalt not be afraid for the terror by night; nor for the arrow that flieth by day."],
+      ["Psalm 112:7","He shall not be afraid of evil tidings: his heart is fixed, trusting in the LORD."],
+      ["Proverbs 29:25","The fear of man bringeth a snare: but whoso putteth his trust in the LORD shall be safe."],
+      ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."],
+      ["Mark 5:36","...Be not afraid, only believe."],
+      ["2 Timothy 1:7","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."]],
+    quotes:[["Teresa of Ávila","Let nothing disturb you, let nothing frighten you; all things are passing, God never changes; God alone suffices."]] },
+  { key:"healing", label:"Healing",
+    verses:[["Jeremiah 17:14","Heal me, O LORD, and I shall be healed; save me, and I shall be saved: for thou art my praise."],
+      ["Psalm 103:2-3","Bless the LORD, O my soul, and forget not all his benefits: Who forgiveth all thine iniquities; who healeth all thy diseases."],
+      ["Isaiah 53:5","But he was wounded for our transgressions, he was bruised for our iniquities... and with his stripes we are healed."],
+      ["Exodus 15:26","...I am the LORD that healeth thee."],
+      ["James 5:14-15","Is any sick among you? let him call for the elders of the church; and let them pray over him... And the prayer of faith shall save the sick..."],
+      ["Psalm 147:3","He healeth the broken in heart, and bindeth up their wounds."],
+      ["Psalm 30:2","O LORD my God, I cried unto thee, and thou hast healed me."],
+      ["Matthew 8:17","...Himself took our infirmities, and bare our sicknesses."],
+      ["3 John 1:2","Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."],
+      ["Malachi 4:2","...the Sun of righteousness arise with healing in his wings..."],
+      ["Psalm 30:2","O LORD my God, I cried unto thee, and thou hast healed me."],
+      ["Matthew 8:17","...Himself took our infirmities, and bare our sicknesses."],
+      ["3 John 1:2","Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."],
+      ["Malachi 4:2","...the Sun of righteousness arise with healing in his wings."],
+      ["Genesis 20:17","So Abraham prayed unto God: and God healed Abimelech."],
+      ["Exodus 23:25","...and I will take sickness away from the midst of thee."],
+      ["2 Kings 20:5","...I have heard thy prayer, I have seen thy tears: behold, I will heal thee."],
+      ["Psalm 6:2","Have mercy upon me, O LORD; for I am weak: O LORD, heal me; for my bones are vexed."],
+      ["Psalm 41:3","The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness."],
+      ["Psalm 107:20","He sent his word, and healed them, and delivered them from their destructions."],
+      ["Jeremiah 30:17","For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD."],
+      ["Matthew 9:35","And Jesus went about all the cities and villages... healing every sickness and every disease among the people."],
+      ["Mark 5:34","...Daughter, thy faith hath made thee whole; go in peace, and be whole of thy plague."],
+      ["Luke 5:31","...They that are whole need not a physician; but they that are sick."],
+      ["James 5:14-15","Is any sick among you? let him call for the elders of the church; and let them pray over him, anointing him with oil."]],
+    quotes:[["Charles Spurgeon","Every affliction is medicine which our gracious Physician prescribes because we need it."],
+      ["John Wesley","Best of all, God is with us."],
+      ["Julian of Norwich","All shall be well, and all shall be well, and all manner of thing shall be well."]] },
+  { key:"comfort", label:"Comfort",
+    verses:[["2 Corinthians 1:3-4","Blessed be God, even the Father of mercies, and the God of all comfort; Who comforteth us in all our tribulation."],
+      ["Psalm 23:4","Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."],
+      ["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+      ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."],
+      ["Psalm 34:18","The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."],
+      ["John 14:27","Peace I leave with you, my peace I give unto you... Let not your heart be troubled, neither let it be afraid."],
+      ["Isaiah 66:13","As one whom his mother comforteth, so will I comfort you..."],
+      ["Psalm 119:50","This is my comfort in my affliction: for thy word hath quickened me."],
+      ["2 Thessalonians 2:16-17","...Comfort your hearts, and stablish you in every good word and work."],
+      ["Revelation 21:4","And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying."],
+      ["Isaiah 66:13","As one whom his mother comforteth, so will I comfort you."],
+      ["Psalm 119:50","This is my comfort in my affliction: for thy word hath quickened me."],
+      ["2 Thessalonians 2:16-17","...Comfort your hearts, and stablish you in every good word and work."],
+      ["Revelation 21:4","And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying."],
+      ["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+      ["Psalm 71:20-21","...thou, which hast shewed me great and sore troubles, shalt quicken me again... and comfort me on every side."],
+      ["Psalm 119:76","Let, I pray thee, thy merciful kindness be for my comfort, according to thy word unto thy servant."],
+      ["Isaiah 40:1","Comfort ye, comfort ye my people, saith your God."],
+      ["Isaiah 51:12","I, even I, am he that comforteth you."],
+      ["Isaiah 61:1-2","...to comfort all that mourn."],
+      ["Matthew 5:4","Blessed are they that mourn: for they shall be comforted."],
+      ["John 11:25-26","I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live."],
+      ["Romans 15:4","...that we through patience and comfort of the scriptures might have hope."],
+      ["2 Corinthians 1:3-4","Blessed be God... the Father of mercies, and the God of all comfort; Who comforteth us in all our tribulation."],
+      ["1 Thessalonians 4:18","Wherefore comfort one another with these words."]],
+    quotes:[["John Bunyan","He that is down needs fear no fall."],
+      ["Charles Spurgeon","Anxiety does not empty tomorrow of its sorrow; it empties today of its strength."],
+      ["Thomas à Kempis","Man proposes, but God disposes."],
+      ["Augustine","Thou hast made us for Thyself, O Lord, and our heart is restless until it rests in Thee."]] }
+]},
+{ key:"spiritual-warfare", label:"Spiritual Warfare", color:"#4C5B7A", icon:ICONS.shield, topics: [
+  { key:"armor-of-god", label:"Armor of God",
+    verses:[["Ephesians 6:11","Put on the whole armour of God, that ye may be able to stand against the wiles of the devil."],
+      ["Ephesians 6:12","For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world..."],
+      ["Ephesians 6:14","Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness."],
+      ["Ephesians 6:16","Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked."],
+      ["Ephesians 6:17","And take the helmet of salvation, and the sword of the Spirit, which is the word of God."],
+      ["Ephesians 6:18","Praying always with all prayer and supplication in the Spirit..."],
+      ["2 Corinthians 10:4","(For the weapons of our warfare are not carnal, but mighty through God to the pulling down of strong holds;)"],
+      ["1 Peter 5:8","Be sober, be vigilant; because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour."],
+      ["Romans 13:12","...let us therefore cast off the works of darkness, and let us put on the armour of light."],
+      ["1 Thessalonians 5:8","...putting on the breastplate of faith and love; and for an helmet, the hope of salvation."],
+      ["2 Corinthians 10:4","(For the weapons of our warfare are not carnal, but mighty through God to the pulling down of strong holds;)"],
+      ["1 Peter 5:8","Be sober, be vigilant; because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour."],
+      ["Romans 13:12","...let us therefore cast off the works of darkness, and let us put on the armour of light."],
+      ["1 Thessalonians 5:8","...putting on the breastplate of faith and love; and for an helmet, the hope of salvation."],
+      ["2 Corinthians 6:7","By the word of truth, by the power of God, by the armour of righteousness on the right hand and on the left."],
+      ["Romans 6:13","Neither yield ye your members as instruments of unrighteousness unto sin: but yield yourselves unto God."],
+      ["Isaiah 59:17","For he put on righteousness as a breastplate, and an helmet of salvation upon his head."],
+      ["Psalm 18:2","The LORD is my rock, and my fortress, and my deliverer; my God, my strength, in whom I will trust."],
+      ["Psalm 18:39","For thou hast girded me with strength unto the battle."],
+      ["Psalm 144:1","Blessed be the LORD my strength, which teacheth my hands to war, and my fingers to fight."],
+      ["2 Timothy 2:3-4","Thou therefore endure hardness, as a good soldier of Jesus Christ. No man that warreth entangleth himself with the affairs of this life."],
+      ["James 4:7","Submit yourselves therefore to God. Resist the devil, and he will flee from you."],
+      ["1 John 4:4","...greater is he that is in you, than he that is in the world."],
+      ["1 Peter 5:9","Whom resist stedfast in the faith, knowing that the same afflictions are accomplished in your brethren that are in the world."],
+      ["Ephesians 6:13","Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand."]],
+    quotes:[["Martin Luther","A mighty fortress is our God, a bulwark never failing."]] },
+  { key:"victory-in-christ", label:"Victory in Christ",
+    verses:[["1 Corinthians 15:57","But thanks be to God, which giveth us the victory through our Lord Jesus Christ."],
+      ["Romans 8:37","Nay, in all these things we are more than conquerors through him that loved us."],
+      ["1 John 5:4","For whatsoever is born of God overcometh the world: and this is the victory that overcometh the world, even our faith."],
+      ["1 John 4:4","...greater is he that is in you, than he that is in the world."],
+      ["Colossians 2:15","And having spoiled principalities and powers, he made a shew of them openly, triumphing over them in it."],
+      ["Revelation 12:11","And they overcame him by the blood of the Lamb, and by the word of their testimony..."],
+      ["2 Corinthians 2:14","Now thanks be unto God, which always causeth us to triumph in Christ."],
+      ["Romans 8:31","...If God be for us, who can be against us?"],
+      ["Deuteronomy 20:4","For the LORD your God is he that goeth with you, to fight for you against your enemies, to save you."],
+      ["Psalm 44:5","Through thee will we push down our enemies: through thy name will we tread them under that rise up against us."],
+      ["2 Corinthians 2:14","Now thanks be unto God, which always causeth us to triumph in Christ."],
+      ["Romans 8:31","...If God be for us, who can be against us?"],
+      ["Deuteronomy 20:4","For the LORD your God is he that goeth with you, to fight for you against your enemies, to save you."],
+      ["Psalm 44:5","Through thee will we push down our enemies: through thy name will we tread them under that rise up against us."],
+      ["Exodus 15:1-2","...he hath triumphed gloriously: the horse and his rider hath he thrown into the sea."],
+      ["Joshua 21:44","And the LORD gave them rest round about... there stood not a man of all their enemies before them."],
+      ["1 Samuel 17:47","...the battle is the LORD's, and he will give you into our hands."],
+      ["2 Samuel 22:40","For thou hast girded me with strength to battle: them that rose up against me hast thou subdued under me."],
+      ["Psalm 20:7","Some trust in chariots, and some in horses: but we will remember the name of the LORD our God."],
+      ["Psalm 60:12","Through God we shall do valiantly: for he it is that shall tread down our enemies."],
+      ["Proverbs 21:31","The horse is prepared against the day of battle: but safety is of the LORD."],
+      ["Romans 16:20","And the God of peace shall bruise Satan under your feet shortly."],
+      ["1 Corinthians 15:57","But thanks be to God, which giveth us the victory through our Lord Jesus Christ."],
+      ["Colossians 2:15","And having spoiled principalities and powers, he made a shew of them openly, triumphing over them in it."],
+      ["Revelation 21:7","He that overcometh shall inherit all things; and I will be his God, and he shall be my son."]],
+    quotes:[["Charles Spurgeon","Little faith will bring your soul to heaven, but great faith will bring heaven to your soul."]] },
+  { key:"temptation", label:"Temptation",
+    verses:[["1 Corinthians 10:13","...God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape..."],
+      ["James 1:14-15","But every man is tempted, when he is drawn away of his own lust, and enticed. Then when lust hath conceived, it bringeth forth sin..."],
+      ["Matthew 26:41","Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak."],
+      ["Hebrews 2:18","For in that he himself hath suffered being tempted, he is able to succour them that are tempted."],
+      ["Hebrews 4:15","...we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin."],
+      ["James 4:7","Submit yourselves therefore to God. Resist the devil, and he will flee from you."],
+      ["Luke 4:1-2","...being forty days tempted of the devil..."],
+      ["Genesis 39:9-10","...how then can I do this great wickedness, and sin against God?"],
+      ["Proverbs 4:14-15","Enter not into the path of the wicked, and go not in the way of evil men. Avoid it, pass not by it, turn from it, and pass away."],
+      ["1 Peter 5:9","Whom resist stedfast in the faith, knowing that the same afflictions are accomplished in your brethren that are in the world."],
+      ["Luke 4:1-2","...being forty days tempted of the devil."],
+      ["Genesis 39:9-10","...how then can I do this great wickedness, and sin against God?"],
+      ["Proverbs 4:14-15","Enter not into the path of the wicked, and go not in the way of evil men. Avoid it, pass not by it, turn from it, and pass away."],
+      ["1 Peter 5:9","Whom resist stedfast in the faith, knowing that the same afflictions are accomplished in your brethren that are in the world."],
+      ["Genesis 3:6","...she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat."],
+      ["Psalm 1:1","Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners."],
+      ["Psalm 119:11","Thy word have I hid in mine heart, that I might not sin against thee."],
+      ["Proverbs 1:10","My son, if sinners entice thee, consent thou not."],
+      ["Matthew 4:1","Then was Jesus led up of the Spirit into the wilderness to be tempted of the devil."],
+      ["Matthew 6:13","And lead us not into temptation, but deliver us from evil."],
+      ["Matthew 26:41","Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak."],
+      ["1 Corinthians 10:12","Wherefore let him that thinketh he standeth take heed lest he fall."],
+      ["1 Corinthians 10:13","...God is faithful, who will not suffer you to be tempted above that ye are able."],
+      ["Galatians 6:1","...considering thyself, lest thou also be tempted."],
+      ["Hebrews 2:18","For in that he himself hath suffered being tempted, he is able to succour them that are tempted."]],
+    quotes:[["Thomas à Kempis","Resist the beginnings; remedies come too late, when by long delay the evil has gained strength."]] }
+]},
+{ key:"end-times", label:"End Times", color:"#6B5CA5", icon:ICONS.sunburst, topics: [
+  { key:"second-coming", label:"Second Coming",
+    verses:[["1 Thessalonians 4:16-17","For the Lord himself shall descend from heaven with a shout... then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air..."],
+      ["Matthew 24:44","Therefore be ye also ready: for in such an hour as ye think not the Son of man cometh."],
+      ["Acts 1:11","...this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven."],
+      ["Revelation 22:20","...Surely I come quickly. Amen. Even so, come, Lord Jesus."],
+      ["Titus 2:13","Looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ."],
+      ["Matthew 24:36","But of that day and hour knoweth no man, no, not the angels of heaven, but my Father only."],
+      ["Mark 13:32-33","But of that day and that hour knoweth no man... Take ye heed, watch and pray: for ye know not when the time is."],
+      ["2 Peter 3:10","But the day of the Lord will come as a thief in the night."],
+      ["John 14:3","...I will come again, and receive you unto myself; that where I am, there ye may be also."],
+      ["1 Corinthians 1:7","...waiting for the coming of our Lord Jesus Christ."],
+      ["Mark 13:32-33","But of that day and that hour knoweth no man... Take ye heed, watch and pray: for ye know not when the time is."],
+      ["2 Peter 3:10","But the day of the Lord will come as a thief in the night."],
+      ["John 14:3","...I will come again, and receive you unto myself; that where I am, there ye may be also."],
+      ["1 Corinthians 1:7","...waiting for the coming of our Lord Jesus Christ."],
+      ["Matthew 16:27","For the Son of man shall come in the glory of his Father with his angels; and then he shall reward every man according to his works."],
+      ["Matthew 24:27","For as the lightning cometh out of the east... so shall also the coming of the Son of man be."],
+      ["Matthew 24:30","...they shall see the Son of man coming in the clouds of heaven with power and great glory."],
+      ["Matthew 25:13","Watch therefore, for ye know neither the day nor the hour wherein the Son of man cometh."],
+      ["Luke 12:40","Be ye therefore ready also: for the Son of man cometh at an hour when ye think not."],
+      ["1 Corinthians 15:51-52","...we shall not all sleep, but we shall all be changed, In a moment, in the twinkling of an eye, at the last trump."],
+      ["Philippians 3:20","For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ."],
+      ["1 Thessalonians 5:2","For yourselves know perfectly that the day of the Lord so cometh as a thief in the night."],
+      ["2 Thessalonians 1:7","...the Lord Jesus shall be revealed from heaven with his mighty angels."],
+      ["Hebrews 9:28","...unto them that look for him shall he appear the second time without sin unto salvation."],
+      ["Revelation 1:7","Behold, he cometh with clouds; and every eye shall see him."]],
+    quotes:[] },
+  { key:"heaven", label:"Heaven",
+    verses:[["John 14:2-3","In my Father's house are many mansions... I go to prepare a place for you... I will come again, and receive you unto myself..."],
+      ["Revelation 21:4","And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying..."],
+      ["Philippians 3:20","For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ."],
+      ["Revelation 21:3","...Behold, the tabernacle of God is with men, and he will dwell with them..."],
+      ["1 Corinthians 2:9","Eye hath not seen, nor ear heard... the things which God hath prepared for them that love him."],
+      ["2 Corinthians 5:1","For we know that if our earthly house of this tabernacle were dissolved, we have a building of God, an house not made with hands, eternal in the heavens."],
+      ["Matthew 6:20","But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt."],
+      ["Revelation 21:21","...the street of the city was pure gold, as it were transparent glass."],
+      ["Hebrews 11:16","...they desire a better country, that is, an heavenly: wherefore God is not ashamed to be called their God: for he hath prepared for them a city."],
+      ["Revelation 7:17","...God shall wipe away all tears from their eyes."],
+      ["Matthew 6:20","But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt."],
+      ["Revelation 21:21","...the street of the city was pure gold, as it were transparent glass."],
+      ["Hebrews 11:16","...they desire a better country, that is, an heavenly: wherefore God is not ashamed to be called their God: for he hath prepared for them a city."],
+      ["Revelation 7:17","...God shall wipe away all tears from their eyes."],
+      ["Psalm 16:11","...in thy presence is fulness of joy; at thy right hand there are pleasures for evermore."],
+      ["Psalm 23:6","...and I will dwell in the house of the LORD for ever."],
+      ["Isaiah 65:17","For, behold, I create new heavens and a new earth: and the former shall not be remembered, nor come into mind."],
+      ["Matthew 5:12","Rejoice, and be exceeding glad: for great is your reward in heaven."],
+      ["Matthew 25:34","...Come, ye blessed of my Father, inherit the kingdom prepared for you from the foundation of the world."],
+      ["Luke 10:20","...rejoice, because your names are written in heaven."],
+      ["John 14:1-2","Let not your heart be troubled... In my Father's house are many mansions."],
+      ["Romans 8:18","For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us."],
+      ["1 Peter 1:4","To an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you."],
+      ["Revelation 21:1","And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away."],
+      ["Revelation 22:5","And there shall be no night there; and they need no candle, neither light of the sun; for the Lord God giveth them light."]],
+    quotes:[] }
+]},
+{ key:"jesus-christ", label:"Jesus Christ", color:"#B08D2B", icon:ICONS.crown, topics: [
+  { key:"birth-of-jesus", label:"Birth of Jesus",
+    verses:[["Luke 2:11","For unto you is born this day in the city of David a Saviour, which is Christ the Lord."],
+      ["Isaiah 9:6","For unto us a child is born, unto us a son is given... his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."],
+      ["Matthew 1:23","Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel..."],
+      ["Luke 2:14","Glory to God in the highest, and on earth peace, good will toward men."],
+      ["John 1:14","And the Word was made flesh, and dwelt among us..."],
+      ["Luke 2:7","And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger..."],
+      ["Matthew 2:1-2","...there came wise men from the east to Jerusalem, Saying, Where is he that is born King of the Jews?"],
+      ["Luke 1:31-32","...thou shalt bring forth a son, and shalt call his name JESUS. He shall be great, and shall be called the Son of the Highest."],
+      ["Micah 5:2","But thou, Bethlehem Ephratah... out of thee shall he come forth unto me that is to be ruler in Israel."],
+      ["Galatians 4:4-5","But when the fulness of the time was come, God sent forth his Son, made of a woman... To redeem them that were under the law."],
+      ["Matthew 2:1-2","...there came wise men from the east to Jerusalem, Saying, Where is he that is born King of the Jews?"],
+      ["Luke 1:31-32","...thou shalt bring forth a son, and shalt call his name JESUS. He shall be great, and shall be called the Son of the Highest."],
+      ["Micah 5:2","But thou, Bethlehem Ephratah... out of thee shall he come forth unto me that is to be ruler in Israel."],
+      ["Galatians 4:4-5","But when the fulness of the time was come, God sent forth his Son, made of a woman... To redeem them that were under the law."],
+      ["Isaiah 7:14","...Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."],
+      ["Isaiah 40:3","The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God."],
+      ["Matthew 1:18","...she was found with child of the Holy Ghost."],
+      ["Matthew 1:21","...thou shalt call his name JESUS: for he shall save his people from their sins."],
+      ["Matthew 2:9-10","...the star, which they saw in the east, went before them, till it came and stood over where the young child was."],
+      ["Luke 1:35","...The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee."],
+      ["Luke 2:8-9","And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."],
+      ["Luke 2:20","And the shepherds returned, glorifying and praising God for all the things that they had heard and seen."],
+      ["John 1:1-3","In the beginning was the Word, and the Word was with God, and the Word was God."],
+      ["John 1:14","And the Word was made flesh, and dwelt among us, and we beheld his glory."],
+      ["Philippians 2:6-7","Who, being in the form of God... made himself of no reputation, and took upon him the form of a servant."]],
+    quotes:[["Charles Wesley","Hark! the herald angels sing, Glory to the newborn King."]] },
+  { key:"teachings-of-jesus", label:"Teachings of Jesus",
+    verses:[["Matthew 5:3-4","Blessed are the poor in spirit: for theirs is the kingdom of heaven. Blessed are they that mourn: for they shall be comforted."],
+      ["Matthew 22:37-39","Thou shalt love the Lord thy God with all thy heart... and thy neighbour as thyself."],
+      ["Matthew 7:12","Therefore all things whatsoever ye would that men should do to you, do ye even so to them..."],
+      ["John 13:34","A new commandment I give unto you, That ye love one another; as I have loved you..."],
+      ["Matthew 6:33","But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."],
+      ["Luke 6:31","And as ye would that men should do to you, do ye also to them likewise."],
+      ["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+      ["John 8:12","...I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."],
+      ["Matthew 5:44","...Love your enemies, bless them that curse you, do good to them that hate you."],
+      ["Luke 12:34","For where your treasure is, there will your heart be also."],
+      ["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+      ["John 8:12","...I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."],
+      ["Matthew 5:44","...Love your enemies, bless them that curse you, do good to them that hate you."],
+      ["Luke 12:34","For where your treasure is, there will your heart be also."],
+      ["Matthew 5:16","Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."],
+      ["Matthew 6:19-20","Lay not up for yourselves treasures upon earth... But lay up for yourselves treasures in heaven."],
+      ["Matthew 7:1-2","Judge not, that ye be not judged. For with what judgment ye judge, ye shall be judged."],
+      ["Matthew 7:24","...whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock."],
+      ["Mark 10:45","For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many."],
+      ["Mark 12:30-31","...thou shalt love the Lord thy God with all thy heart... and thy neighbour as thyself."],
+      ["Luke 6:27-28","But I say unto you which hear, Love your enemies, do good to them which hate you."],
+      ["Luke 6:38","Give, and it shall be given unto you; good measure, pressed down, and shaken together."],
+      ["John 13:34-35","A new commandment I give unto you, That ye love one another... By this shall all men know that ye are my disciples."],
+      ["John 14:6","I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
+      ["John 15:5","I am the vine, ye are the branches... for without me ye can do nothing."]],
+    quotes:[] },
+  { key:"resurrection", label:"Resurrection",
+    verses:[["1 Corinthians 15:20","But now is Christ risen from the dead, and become the firstfruits of them that slept."],
+      ["Matthew 28:6","He is not here: for he is risen, as he said. Come, see the place where the Lord lay."],
+      ["John 11:25","I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live."],
+      ["Romans 6:4","...that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life."],
+      ["1 Corinthians 15:55","O death, where is thy sting? O grave, where is thy victory?"],
+      ["Luke 24:6","He is not here, but is risen: remember how he spake unto you when he was yet in Galilee..."],
+      ["Acts 2:32","This Jesus hath God raised up, whereof we all are witnesses."],
+      ["1 Corinthians 15:14","And if Christ be not risen, then is our preaching vain, and your faith is also vain."],
+      ["John 20:1","...cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre."],
+      ["Philippians 3:10","That I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death."],
+      ["Acts 2:32","This Jesus hath God raised up, whereof we all are witnesses."],
+      ["1 Corinthians 15:14","And if Christ be not risen, then is our preaching vain, and your faith is also vain."],
+      ["John 20:1","...cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre."],
+      ["Philippians 3:10","That I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death."],
+      ["Matthew 27:63","...After three days I will rise again."],
+      ["Matthew 28:1-2","...came Mary Magdalene and the other Mary to see the sepulchre. And, behold, there was a great earthquake."],
+      ["Matthew 28:9","...Jesus met them, saying, All hail. And they came and held him by the feet, and worshipped him."],
+      ["Luke 24:1-2","...they came unto the sepulchre, bringing the spices... And they found the stone rolled away from the sepulchre."],
+      ["Luke 24:34","...The Lord is risen indeed, and hath appeared to Simon."],
+      ["John 2:19","...Destroy this temple, and in three days I will raise it up."],
+      ["John 11:43-44","...he cried with a loud voice, Lazarus, come forth."],
+      ["Acts 1:3","To whom also he shewed himself alive after his passion by many infallible proofs."],
+      ["Romans 1:4","...declared to be the Son of God with power... by the resurrection from the dead."],
+      ["1 Corinthians 15:21-22","For since by man came death, by man came also the resurrection of the dead."],
+      ["1 Peter 1:3","...which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead."]],
+    quotes:[["Charles Wesley","Amazing love! How can it be, that Thou, my God, shouldst die for me?"]] }
+]},
+{ key:"practical-life", label:"Practical Life", color:"#4E8074", icon:ICONS.sheaf, topics: [
+  { key:"money", label:"Money",
+    verses:[["1 Timothy 6:10","For the love of money is the root of all evil..."],
+      ["Matthew 6:24","No man can serve two masters... Ye cannot serve God and mammon."],
+      ["Proverbs 3:9-10","Honour the LORD with thy substance, and with the firstfruits of all thine increase: So shall thy barns be filled with plenty..."],
+      ["Malachi 3:10","Bring ye all the tithes into the storehouse... and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven, and pour you out a blessing..."],
+      ["Philippians 4:19","But my God shall supply all your need according to his riches in glory by Christ Jesus."],
+      ["Luke 12:15","...a man's life consisteth not in the abundance of the things which he possesseth."],
+      ["Proverbs 22:7","The rich ruleth over the poor, and the borrower is servant to the lender."],
+      ["Ecclesiastes 5:10","He that loveth silver shall not be satisfied with silver... this is also vanity."],
+      ["Hebrews 13:5","Let your conversation be without covetousness; and be content with such things as ye have."],
+      ["2 Corinthians 9:7","Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver."],
+      ["Proverbs 22:7","The rich ruleth over the poor, and the borrower is servant to the lender."],
+      ["Ecclesiastes 5:10","He that loveth silver shall not be satisfied with silver... this is also vanity."],
+      ["Hebrews 13:5","Let your conversation be without covetousness; and be content with such things as ye have."],
+      ["2 Corinthians 9:7","Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver."],
+      ["Deuteronomy 8:18","But thou shalt remember the LORD thy God: for it is he that giveth thee power to get wealth."],
+      ["Proverbs 11:24-25","There is that scattereth, and yet increaseth... The liberal soul shall be made fat."],
+      ["Proverbs 13:11","Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase."],
+      ["Proverbs 21:20","There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up."],
+      ["Proverbs 28:20","A faithful man shall abound with blessings: but he that maketh haste to be rich shall not be innocent."],
+      ["Ecclesiastes 5:19","Every man also to whom God hath given riches and wealth, and hath given him power to eat thereof... this is the gift of God."],
+      ["Matthew 6:19-21","Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt."],
+      ["Luke 6:38","Give, and it shall be given unto you; good measure, pressed down, and shaken together, and running over."],
+      ["Luke 16:10","He that is faithful in that which is least is faithful also in much."],
+      ["Luke 16:13","No servant can serve two masters... Ye cannot serve God and mammon."],
+      ["1 Timothy 6:17","Charge them that are rich in this world, that they be not highminded, nor trust in uncertain riches, but in the living God."]],
+    quotes:[["Hudson Taylor","God's work done in God's way will never lack God's supply."]] },
+  { key:"decision-making", label:"Decision Making",
+    verses:[["Proverbs 3:5-6","Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."],
+      ["Proverbs 16:9","A man's heart deviseth his way: but the LORD directeth his steps."],
+      ["James 1:5","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."],
+      ["Psalm 32:8","I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye."],
+      ["Proverbs 16:3","Commit thy works unto the LORD, and thy thoughts shall be established."],
+      ["Isaiah 30:21","And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it..."],
+      ["Proverbs 15:22","Without counsel purposes are disappointed: but in the multitude of counsellors they are established."],
+      ["Psalm 119:105","Thy word is a lamp unto my feet, and a light unto my path."],
+      ["Proverbs 12:15","The way of a fool is right in his own eyes: but he that hearkeneth unto counsel is wise."],
+      ["Ephesians 5:15-17","See then that ye walk circumspectly, not as fools, but as wise... understanding what the will of the Lord is."],
+      ["Proverbs 15:22","Without counsel purposes are disappointed: but in the multitude of counsellors they are established."],
+      ["Psalm 119:105","Thy word is a lamp unto my feet, and a light unto my path."],
+      ["Proverbs 12:15","The way of a fool is right in his own eyes: but he that hearkeneth unto counsel is wise."],
+      ["Ephesians 5:15-17","See then that ye walk circumspectly, not as fools, but as wise... understanding what the will of the Lord is."],
+      ["Deuteronomy 30:19","...I have set before you life and death, blessing and cursing: therefore choose life."],
+      ["Joshua 1:8","This book of the law shall not depart out of thy mouth... then thou shalt have good success."],
+      ["1 Kings 3:9","Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and bad."],
+      ["Proverbs 2:6","For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."],
+      ["Proverbs 11:14","Where no counsel is, the people fall: but in the multitude of counsellors there is safety."],
+      ["Proverbs 19:21","There are many devices in a man's heart; nevertheless the counsel of the LORD, that shall stand."],
+      ["Proverbs 20:18","Every purpose is established by counsel: and with good advice make war."],
+      ["Proverbs 27:9","Ointment and perfume rejoice the heart: so doth the sweetness of a man's friend by hearty counsel."],
+      ["Isaiah 30:21","And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it."],
+      ["James 1:5","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."],
+      ["James 4:15","...If the Lord will, we shall live, and do this, or that."]],
+    quotes:[["Thomas à Kempis","Man proposes, but God disposes."]] }
+]},
+{ key:"special-occasions", label:"Special Occasions", color:"#C4632F", icon:ICONS.star, topics: [
+  { key:"christmas", label:"Christmas",
+    verses:[["Luke 2:10-11","And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy... For unto you is born this day... a Saviour, which is Christ the Lord."],
+      ["Matthew 2:10-11","When they saw the star, they rejoiced with exceeding great joy... and worshipped him: and presented unto him gifts; gold, and frankincense, and myrrh."],
+      ["Isaiah 7:14","...Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."],
+      ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+      ["Titus 2:11","For the grace of God that bringeth salvation hath appeared to all men."],
+      ["Luke 1:78-79","Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness..."],
+      ["Micah 5:2","But thou, Bethlehem Ephratah... out of thee shall he come forth unto me that is to be ruler in Israel."],
+      ["Matthew 1:21","...thou shalt call his name JESUS: for he shall save his people from their sins."],
+      ["Luke 2:20","And the shepherds returned, glorifying and praising God for all the things that they had heard and seen."],
+      ["Galatians 4:4-5","But when the fulness of the time was come, God sent forth his Son, made of a woman."],
+      ["Micah 5:2","But thou, Bethlehem Ephratah... out of thee shall he come forth unto me that is to be ruler in Israel."],
+      ["Matthew 1:21","...thou shalt call his name JESUS: for he shall save his people from their sins."],
+      ["Luke 2:20","And the shepherds returned, glorifying and praising God for all the things that they had heard and seen."],
+      ["Galatians 4:4-5","But when the fulness of the time was come, God sent forth his Son, made of a woman."],
+      ["Isaiah 7:14","...Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."],
+      ["Isaiah 60:1-3","Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee."],
+      ["Matthew 1:23","Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel."],
+      ["Matthew 2:1-2","...there came wise men from the east to Jerusalem, Saying, Where is he that is born King of the Jews?"],
+      ["Matthew 2:11","...they saw the young child with Mary his mother, and fell down, and worshipped him."],
+      ["Luke 1:46-47","And Mary said, My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour."],
+      ["Luke 2:8-9","And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."],
+      ["Luke 2:13-14","...a multitude of the heavenly host praising God, and saying, Glory to God in the highest, and on earth peace."],
+      ["John 1:9","That was the true Light, which lighteth every man that cometh into the world."],
+      ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+      ["Titus 2:11","For the grace of God that bringeth salvation hath appeared to all men."]],
+    quotes:[["Charles Wesley","Hark! the herald angels sing, Glory to the newborn King."]] },
+  { key:"easter", label:"Easter",
+    verses:[["Mark 16:6","...Be not affrighted: Ye seek Jesus of Nazareth, which was crucified: he is risen; he is not here..."],
+      ["1 Corinthians 15:3-4","...Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day according to the scriptures."],
+      ["John 20:29","...Thomas, because thou hast seen me, thou hast believed: blessed are they that have not seen, and yet have believed."],
+      ["Acts 2:24","Whom God hath raised up, having loosed the pains of death: because it was not possible that he should be holden of it."],
+      ["Romans 4:25","Who was delivered for our offences, and was raised again for our justification."],
+      ["1 Peter 1:3","...which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead."],
+      ["John 11:25","I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live."],
+      ["1 Peter 1:21","Who by him do believe in God, that raised him up from the dead, and gave him glory; that your faith and hope might be in God."],
+      ["Colossians 2:12","...wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead."],
+      ["Acts 13:30","But God raised him from the dead."],
+      ["John 11:25","I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live."],
+      ["1 Peter 1:21","Who by him do believe in God, that raised him up from the dead, and gave him glory; that your faith and hope might be in God."],
+      ["Colossians 2:12","...wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead."],
+      ["Acts 13:30","But God raised him from the dead."],
+      ["Matthew 28:5-6","...Fear not ye: for I know that ye seek Jesus, which was crucified. He is not here: for he is risen, as he said."],
+      ["Matthew 28:18","...All power is given unto me in heaven and in earth."],
+      ["Mark 16:9","Now when Jesus was risen early the first day of the week, he appeared first to Mary Magdalene."],
+      ["Luke 24:5-6","...Why seek ye the living among the dead? He is not here, but is risen."],
+      ["John 20:16","Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master."],
+      ["John 20:20","...he shewed unto them his hands and his side. Then were the disciples glad, when they saw the Lord."],
+      ["Acts 4:33","And with great power gave the apostles witness of the resurrection of the Lord Jesus."],
+      ["Romans 6:9","Knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him."],
+      ["1 Corinthians 15:20","But now is Christ risen from the dead, and become the firstfruits of them that slept."],
+      ["1 Corinthians 15:55","O death, where is thy sting? O grave, where is thy victory?"],
+      ["Revelation 1:18","I am he that liveth, and was dead; and, behold, I am alive for evermore, Amen."]],
+    quotes:[["Isaac Watts","When I survey the wondrous cross on which the Prince of glory died, my richest gain I count but loss, and pour contempt on all my pride."]] }
+]}
+];
+
+let currentGroup = null;
+let currentTopic = null;
+
+const groupPicker = document.getElementById('groupPicker');
+const topicPicker = document.getElementById('topicPicker');
+const crumb = document.getElementById('crumb');
+const emptyHint = document.getElementById('emptyHint');
+const cardStage = document.getElementById('cardStage');
+const card = document.getElementById('card');
+const ribbon = document.getElementById('ribbon');
+const verseText = document.getElementById('verseText');
+const verseRef = document.getElementById('verseRef');
+const quoteBlock = document.getElementById('quoteBlock');
+const toast = document.getElementById('toast');
+
+function buildGroupPicker(){
+  GROUPS.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.type = 'button';
+    btn.style.setProperty('--c', g.color);
+    btn.setAttribute('aria-pressed','false');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none">${g.icon}</svg>${g.label}`;
+    btn.addEventListener('click', () => selectGroup(g.key));
+    groupPicker.appendChild(btn);
+  });
+}
+
+function selectGroup(groupKey){
+  currentGroup = groupKey;
+  currentTopic = null;
+  const group = GROUPS.find(g => g.key === groupKey);
+
+  [...groupPicker.children].forEach((btn, i) => {
+    btn.setAttribute('aria-pressed', GROUPS[i].key === groupKey ? 'true' : 'false');
+  });
+
+  topicPicker.innerHTML = '';
+  group.topics.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.type = 'button';
+    btn.style.setProperty('--c', group.color);
+    btn.setAttribute('aria-pressed','false');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none">${group.icon}</svg>${t.label}`;
+    btn.addEventListener('click', () => selectTopic(group, t));
+    topicPicker.appendChild(btn);
+  });
+
+  crumb.innerHTML = `<b>${group.label}</b> — choose a topic below`;
+  emptyHint.style.display = 'none';
+  cardStage.style.display = 'none';
+}
+
+function selectTopic(group, topic){
+  currentTopic = topic.key;
+  [...topicPicker.children].forEach((btn, i) => {
+    btn.setAttribute('aria-pressed', group.topics[i].key === topic.key ? 'true' : 'false');
+  });
+  crumb.innerHTML = `<b>${group.label}</b> &rsaquo; <b>${topic.label}</b>`;
+  cardStage.style.display = 'block';
+  render(group, topic, false);
+}
+
+function shuffledIndices(len){
+  const arr = Array.from({length: len}, (_, i) => i);
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// bags[topicKey] = { v: [queue of indices left to show], q: [...] }
+const bags = {};
+
+function nextIndex(len, topicKey, field){
+  if(len === 0) return -1;
+  if(len === 1) return 0;
+
+  if(!bags[topicKey]) bags[topicKey] = {};
+  let queue = bags[topicKey][field];
+
+  if(!queue || queue.length === 0){
+    queue = shuffledIndices(len);
+    // avoid the new bag starting with the same item that just ended the previous bag
+    const prevLast = bags[topicKey][field + 'Last'];
+    if(prevLast !== undefined && queue[0] === prevLast && queue.length > 1){
+      [queue[0], queue[1]] = [queue[1], queue[0]];
+    }
+    bags[topicKey][field] = queue;
+  }
+
+  const idx = queue.shift();
+  bags[topicKey][field + 'Last'] = idx;
+  return idx;
+}
+
+function render(group, topic, animate){
+  const vIdx = nextIndex(topic.verses.length, topic.key, 'v');
+  const qIdx = nextIndex(topic.quotes.length, topic.key, 'q');
+
+  ribbon.style.setProperty('--tag', group.color);
+  ribbon.textContent = topic.label;
+
+  const verse = topic.verses[vIdx];
+  verseText.textContent = `"${verse[1]}"`;
+  verseRef.textContent = verse[0];
+
+  if(qIdx === -1){
+    quoteBlock.innerHTML = '<p class="no-quote">No verified quote on file for this topic yet — the verses above carry it.</p>';
+  } else {
+    const q = topic.quotes[qIdx];
+    quoteBlock.innerHTML = `<p class="quote-text" id="quoteText">"${q[1]}"</p><p class="quote-author" id="quoteAuthor">${q[0]}</p>`;
+  }
+
+  if(animate){
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = '';
+  }
+}
+
+document.getElementById('btnNew').addEventListener('click', () => {
+  if(!currentGroup || !currentTopic) return;
+  const group = GROUPS.find(g => g.key === currentGroup);
+  const topic = group.topics.find(t => t.key === currentTopic);
+  render(group, topic, true);
+});
+
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  if(!currentGroup || !currentTopic) return;
+  const group = GROUPS.find(g => g.key === currentGroup);
+  const topic = group.topics.find(t => t.key === currentTopic);
+  const qText = document.getElementById('quoteText');
+  const qAuthor = document.getElementById('quoteAuthor');
+  let text = `${topic.label}\n\n${verseText.textContent} — ${verseRef.textContent}`;
+  if(qText && qAuthor){
+    text += `\n\n${qText.textContent} — ${qAuthor.textContent}`;
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+});
+
+buildGroupPicker();
+</script>
+
+</body>
+</html>
